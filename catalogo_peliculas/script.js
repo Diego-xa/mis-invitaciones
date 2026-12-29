@@ -1,3 +1,4 @@
+
 /* =========================================
    CONFIGURACIÓN GENERAL
 ========================================= */
@@ -12,8 +13,6 @@ const API_CATALOGO =
    CATEGORÍAS
 ========================================= */
 
-// Categorías principales: siempre se muestran si tienen películas.
-
 const CATEGORIAS_PRINCIPALES = [
     { id: "accion", nombre: "Acción" },
     { id: "aventura", nombre: "Aventura" },
@@ -24,9 +23,6 @@ const CATEGORIAS_PRINCIPALES = [
     { id: "romance", nombre: "Romance" },
     { id: "terror", nombre: "Terror" }
 ];
-
-// Categorías adicionales: aparecen dentro de «Ver más»
-// solamente cuando hay películas clasificadas en ellas.
 
 const CATEGORIAS_ADICIONALES = [
     { id: "crimen", nombre: "Crimen" },
@@ -228,11 +224,6 @@ const genreTabs = document.getElementById("genreTabs");
 const sectionHeading = document.getElementById("sectionHeading");
 const sectionLabel = document.getElementById("sectionLabel");
 
-const sampleModal = document.getElementById("sampleModal");
-const sampleFrame = document.getElementById("sampleFrame");
-const sampleTitle = document.getElementById("sampleTitle");
-const closeSample = document.getElementById("closeSample");
-
 /* =========================================
    ESTADO DEL CATÁLOGO
 ========================================= */
@@ -240,53 +231,84 @@ const closeSample = document.getElementById("closeSample");
 let categoriaActiva = "todos";
 let mostrarCategoriasAdicionales = false;
 
-let elementoAnteriorModal = null;
-
 /* =========================================
    UTILIDADES
 ========================================= */
 
 function normalizarTexto(texto) {
+
     return String(texto ?? "")
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .toLowerCase()
         .replace(/[^a-z0-9]/g, "");
+
 }
 
 // Obtiene todos los géneros de una película.
-// La categoría principal también cuenta como género.
 
 function obtenerGeneros(pelicula) {
+
     return [
         pelicula.categoria,
         ...(Array.isArray(pelicula.generos) ? pelicula.generos : [])
     ].filter(Boolean);
+
 }
 
 // Obtiene las etiquetas especiales.
 
 function obtenerEtiquetas(pelicula) {
+
     return Array.isArray(pelicula.etiquetas)
         ? pelicula.etiquetas
         : [];
+
 }
 
 // Construye un enlace de WhatsApp.
 
 function crearEnlaceWhatsApp(titulo, anio) {
+
     const mensaje =
         `Hola 👋, quisiera consultar por la película "${titulo} (${anio})" 🎬`;
 
     return `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+
+}
+
+/* =========================================
+   ENLACES DE MUESTRAS
+========================================= */
+
+// Valida que el enlace pertenezca a Google Drive.
+
+function obtenerEnlaceMuestra(enlace) {
+
+    try {
+
+        const url = new URL(String(enlace ?? "").trim());
+
+        if (
+            url.protocol !== "https:" ||
+            url.hostname !== "drive.google.com"
+        ) {
+            return "";
+        }
+
+        return url.href;
+
+    } catch (error) {
+
+        return "";
+
+    }
+
 }
 
 /* =========================================
    CATEGORÍAS DISPONIBLES
 ========================================= */
-
-// Una categoría aparece solamente si al menos una película
-// tiene esa categoría principal o ese género secundario.
 
 function obtenerCategoriasDisponibles() {
 
@@ -300,130 +322,16 @@ function obtenerCategoriasDisponibles() {
         return peliculas.some(pelicula => {
 
             return obtenerGeneros(pelicula).some(genero => {
+
                 return normalizarTexto(genero) === categoria.id;
+
             });
 
         });
 
     });
-}
-
-/* =========================================
-   REPRODUCTOR DE MUESTRAS
-========================================= */
-
-// Convierte un enlace de Google Drive en un enlace de reproducción.
-
-function obtenerEnlaceReproduccion(enlace) {
-
-    const url = String(enlace ?? "").trim();
-
-    // Formato: /file/d/ID/view
-
-    const coincidencia = url.match(/\/file\/d\/([^/?]+)/);
-
-    if (coincidencia) {
-        return `https://drive.google.com/file/d/${coincidencia[1]}/preview`;
-    }
-
-    // Formato: ?id=ID
-
-    const idCoincide = url.match(/[?&]id=([^&]+)/);
-
-    if (idCoincide && url.includes("drive.google.com")) {
-        return `https://drive.google.com/file/d/${idCoincide[1]}/preview`;
-    }
-
-    return "";
-}
-
-// Abre el reproductor.
-
-function abrirMuestra(pelicula) {
-
-    if (!sampleModal || !sampleFrame || !sampleTitle) {
-        console.error("No se encontró el reproductor en index.html.");
-        return;
-    }
-
-    const enlace = obtenerEnlaceReproduccion(pelicula.muestra);
-
-    if (!enlace) {
-        alert("El enlace de la muestra no es válido.");
-        return;
-    }
-
-    elementoAnteriorModal = document.activeElement;
-
-    sampleTitle.textContent = `Ver muestra: ${pelicula.titulo}`;
-
-    sampleModal.classList.remove("hidden");
-    sampleModal.setAttribute("aria-hidden", "false");
-
-    document.body.classList.add("sample-modal-open");
-
-    // Asignamos la dirección después de mostrar el modal.
-    sampleFrame.src = enlace;
-
-    if (closeSample) {
-        closeSample.focus();
-    }
-}
-
-// Cierra el reproductor y detiene la reproducción.
-
-function cerrarMuestra() {
-
-    if (!sampleModal || !sampleFrame) return;
-
-    sampleFrame.src = "about:blank";
-
-    sampleModal.classList.add("hidden");
-    sampleModal.setAttribute("aria-hidden", "true");
-
-    document.body.classList.remove("sample-modal-open");
-
-    if (
-        elementoAnteriorModal &&
-        typeof elementoAnteriorModal.focus === "function"
-    ) {
-        elementoAnteriorModal.focus();
-    }
-
-    elementoAnteriorModal = null;
-}
-
-// Botón de cierre.
-
-if (closeSample) {
-    closeSample.addEventListener("click", cerrarMuestra);
-}
-
-// Cerrar al pulsar fuera del reproductor.
-
-if (sampleModal) {
-
-    const fondo = sampleModal.querySelector(".sample-modal-backdrop");
-
-    if (fondo) {
-        fondo.addEventListener("click", cerrarMuestra);
-    }
 
 }
-
-// Cerrar con Escape.
-
-document.addEventListener("keydown", evento => {
-
-    if (
-        evento.key === "Escape" &&
-        sampleModal &&
-        !sampleModal.classList.contains("hidden")
-    ) {
-        cerrarMuestra();
-    }
-
-});
 
 /* =========================================
    PESTAÑAS DE CATEGORÍAS
@@ -435,7 +343,6 @@ function crearPestanas() {
 
     genreTabs.innerHTML = "";
 
-    // Clases principales y adicionales que realmente tienen películas.
     const categoriasDisponibles = obtenerCategoriasDisponibles();
 
     const categoriasPrincipales = categoriasDisponibles.filter(categoria =>
@@ -454,46 +361,37 @@ function crearPestanas() {
         }
     ];
 
-    // Crear pestañas fijas.
+    // Pestañas fijas.
 
     pestanasFijas.forEach(pestana => {
 
-        crearBotonCategoria(
-            pestana,
-            false
-        );
+        crearBotonCategoria(pestana, false);
 
     });
 
-    // Crear categorías principales.
+    // Categorías principales.
 
     categoriasPrincipales.forEach(categoria => {
 
-        crearBotonCategoria(
-            {
-                id: `categoria:${categoria.id}`,
-                nombre: categoria.nombre
-            },
-            false
-        );
+        crearBotonCategoria({
+            id: `categoria:${categoria.id}`,
+            nombre: categoria.nombre
+        }, false);
 
     });
 
-    // Crear categorías adicionales.
+    // Categorías adicionales.
 
     categoriasAdicionales.forEach(categoria => {
 
-        crearBotonCategoria(
-            {
-                id: `categoria:${categoria.id}`,
-                nombre: categoria.nombre
-            },
-            true
-        );
+        crearBotonCategoria({
+            id: `categoria:${categoria.id}`,
+            nombre: categoria.nombre
+        }, true);
 
     });
 
-    // Botón Ver más, solamente si hay categorías adicionales.
+    // Botón Ver más.
 
     if (categoriasAdicionales.length > 0) {
 
@@ -535,9 +433,6 @@ function crearPestanas() {
 
     }
 
-    // Mantener desplegadas las categorías adicionales
-    // si el usuario ya había abierto Ver más.
-
     genreTabs.classList.toggle(
         "show-more",
         mostrarCategoriasAdicionales
@@ -573,9 +468,6 @@ function crearBotonCategoria(pestana, esAdicional) {
 
         categoriaActiva = pestana.id;
 
-        // Si selecciona una categoría adicional,
-        // mantiene abierto el apartado Ver más.
-
         if (esAdicional) {
             mostrarCategoriasAdicionales = true;
         }
@@ -595,21 +487,15 @@ function crearBotonCategoria(pestana, esAdicional) {
 
 function perteneceACategoria(pelicula) {
 
-    // Todas las películas.
-
     if (categoriaActiva === "todos") {
         return true;
     }
-
-    // Estrenos del año configurado.
 
     if (categoriaActiva === "estrenos") {
 
         return String(pelicula.anio).trim() === String(anioEstrenos);
 
     }
-
-    // Categorías y géneros.
 
     if (categoriaActiva.startsWith("categoria:")) {
 
@@ -645,7 +531,6 @@ function coincideConBusqueda(pelicula, texto) {
         pelicula.titulo,
         pelicula.anio,
         pelicula.calidad,
-
         pelicula.categoria,
 
         ...obtenerGeneros(pelicula),
@@ -800,13 +685,13 @@ function crearEtiquetas(pelicula) {
 
 function crearTarjeta(pelicula) {
 
-    /* TARJETA */
+    // Tarjeta.
 
     const tarjeta = document.createElement("article");
 
     tarjeta.className = "movie-card";
 
-    /* IMAGEN */
+    // Imagen.
 
     const posterWrapper = document.createElement("div");
 
@@ -821,8 +706,6 @@ function crearTarjeta(pelicula) {
 
     imagen.addEventListener("error", () => {
 
-        // Si falla el póster automático, intentar la imagen local.
-
         if (
             pelicula.posterAutomatico &&
             imagen.src !== new URL(pelicula.imagen, document.baseURI).href
@@ -833,13 +716,11 @@ function crearTarjeta(pelicula) {
 
         }
 
-        // Si también falla la imagen local, ocultarla.
-
         imagen.style.display = "none";
 
     }, { once: true });
 
-    /* AÑO Y CALIDAD */
+    // Año y calidad.
 
     const meta = document.createElement("div");
 
@@ -859,7 +740,7 @@ function crearTarjeta(pelicula) {
 
     posterWrapper.append(imagen, meta);
 
-    /* INFORMACIÓN */
+    // Información.
 
     const info = document.createElement("div");
 
@@ -875,7 +756,6 @@ function crearTarjeta(pelicula) {
     const genero = document.createElement("p");
 
     genero.className = "movie-genre";
-
     genero.textContent = obtenerGeneros(pelicula).join(" · ");
 
     const etiquetas = crearEtiquetas(pelicula);
@@ -885,27 +765,31 @@ function crearTarjeta(pelicula) {
     descripcion.className = "movie-description";
     descripcion.textContent = pelicula.descripcion;
 
-    /* BOTONES */
+    // Botones.
 
     const acciones = document.createElement("div");
 
     acciones.className = "movie-actions";
 
-    // Botón para muestras autorizadas.
+    // Botón para abrir la muestra directamente en Google Drive.
 
     if (pelicula.muestra && pelicula.muestra.trim()) {
 
-        const botonMuestra = document.createElement("button");
+        const enlaceMuestra = obtenerEnlaceMuestra(pelicula.muestra);
 
-        botonMuestra.type = "button";
-        botonMuestra.className = "movie-button sample-button";
-        botonMuestra.textContent = "▶ Ver muestra";
+        if (enlaceMuestra) {
 
-        botonMuestra.addEventListener("click", () => {
-            abrirMuestra(pelicula);
-        });
+            const botonMuestra = document.createElement("a");
 
-        acciones.appendChild(botonMuestra);
+            botonMuestra.className = "movie-button sample-button";
+            botonMuestra.href = enlaceMuestra;
+            botonMuestra.target = "_blank";
+            botonMuestra.rel = "noopener noreferrer";
+            botonMuestra.textContent = "▶ Ver muestra";
+
+            acciones.appendChild(botonMuestra);
+
+        }
 
     }
 
@@ -926,7 +810,7 @@ function crearTarjeta(pelicula) {
 
     acciones.appendChild(botonWhatsApp);
 
-    /* UNIR ELEMENTOS */
+    // Unir elementos.
 
     info.append(
         titulo,
@@ -1026,8 +910,6 @@ function configurarWhatsAppGeneral() {
 const consultasRealizadas = new Map();
 
 async function obtenerDatosAutomaticos(pelicula) {
-
-    // No hacer consultas si la API todavía es un marcador de posición.
 
     if (
         !API_CATALOGO ||
