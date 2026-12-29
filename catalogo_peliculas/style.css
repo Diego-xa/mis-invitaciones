@@ -1,4 +1,3 @@
-
 /* =========================================
    CONFIGURACIÓN GENERAL
 ========================================= */
@@ -34,6 +33,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 20px;
 }
 
 body {
@@ -45,6 +45,7 @@ body {
 
 body.sample-modal-open {
     overflow: hidden;
+    touch-action: none;
 }
 
 button,
@@ -83,9 +84,11 @@ a {
     min-height: 340px;
     display: flex;
     align-items: center;
+
     background:
         radial-gradient(circle at 85% 20%, #153b35 0%, transparent 35%),
         linear-gradient(135deg, #1b1b32, #151527);
+
     border-bottom: 1px solid var(--borde);
     padding: 60px 0;
 }
@@ -165,10 +168,13 @@ a {
     display: flex;
     align-items: center;
     gap: 12px;
+
     width: min(360px, 100%);
+
     background: var(--fondo-secundario);
     border: 1px solid var(--borde);
     border-radius: 12px;
+
     padding: 0 15px;
     transition: var(--transicion);
 }
@@ -214,26 +220,19 @@ a {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 9px;
 
     width: 100%;
-    padding: 0;
     margin-bottom: 35px;
-
-    background: transparent;
-    border: none;
-    border-radius: 0;
 }
-
-/* Botones de categorías */
 
 .genre-tab {
     display: inline-flex;
     justify-content: center;
     align-items: center;
 
-    min-height: 42px;
-    padding: 10px 20px;
+    min-height: 40px;
+    padding: 9px 16px;
 
     border: 1px solid var(--borde);
     border-radius: 10px;
@@ -242,23 +241,18 @@ a {
     color: var(--texto-secundario);
 
     cursor: pointer;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: bold;
     white-space: nowrap;
 
     transition: var(--transicion);
 }
 
-/* Efecto al pasar el cursor */
-
 .genre-tab:hover {
     background: rgba(2, 255, 161, 0.08);
     border-color: var(--accent);
     color: var(--accent);
-    transform: translateY(-2px);
 }
-
-/* Categoría seleccionada */
 
 .genre-tab.active {
     background: var(--accent);
@@ -272,11 +266,37 @@ a {
     color: #101020;
 }
 
-/* Accesibilidad */
-
 .genre-tab:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
+}
+
+/* Categorías adicionales */
+
+.genre-tab.extra-category {
+    display: none;
+}
+
+.genre-tabs.show-more .genre-tab.extra-category {
+    display: inline-flex;
+}
+
+/* Botón Ver más */
+
+.genre-tab.more-button {
+    background: transparent;
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.genre-tab.more-button:hover {
+    background: var(--accent-oscuro);
+}
+
+.genre-tab.more-button.active {
+    background: var(--accent-oscuro);
+    color: var(--accent);
+    box-shadow: none;
 }
 
 /* =========================================
@@ -458,6 +478,29 @@ a {
     margin-bottom: 18px;
 }
 
+/* Etiquetas adicionales */
+
+.movie-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 13px;
+}
+
+.movie-tag {
+    display: inline-block;
+    padding: 3px 8px;
+
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+
+    color: var(--texto-secundario);
+    background: rgba(255, 255, 255, 0.025);
+
+    font-size: 10px;
+    font-weight: bold;
+}
+
 /* =========================================
    BOTONES DE PELÍCULAS
 ========================================= */
@@ -607,43 +650,60 @@ a {
     align-items: center;
     justify-content: center;
 
-    padding: 20px;
+    padding:
+        max(16px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(16px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 .sample-modal-backdrop {
-    position: absolute;
+    position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.85);
+    background: rgba(0, 0, 0, 0.88);
 }
 
 .sample-modal-content {
     position: relative;
+    z-index: 1;
+
     width: min(900px, 100%);
+    max-height: 100%;
 
     background: var(--fondo-secundario);
     border: 1px solid var(--borde);
     border-radius: var(--radio);
 
     overflow: hidden;
-    z-index: 1;
 }
 
 .sample-modal-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
 
-    padding: 15px 20px;
+    min-height: 60px;
+    padding: 12px 18px;
+
     border-bottom: 1px solid var(--borde);
 }
 
 .sample-modal-header h2 {
-    font-size: 17px;
+    min-width: 0;
+    font-size: 16px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
 }
 
 .sample-close-button {
-    width: 35px;
-    height: 35px;
+    flex-shrink: 0;
+
+    width: 38px;
+    height: 38px;
 
     background: transparent;
     border: 1px solid var(--borde);
@@ -662,14 +722,19 @@ a {
 }
 
 .sample-video-container {
+    position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
     background: #000;
 }
 
 .sample-video-container iframe {
+    position: absolute;
+    inset: 0;
+
     width: 100%;
     height: 100%;
+
     border: none;
     display: block;
 }
@@ -680,6 +745,7 @@ a {
 
 ::-webkit-scrollbar {
     width: 9px;
+    height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -696,7 +762,7 @@ a {
 }
 
 /* =========================================
-   RESPONSIVE - TABLETS
+   TABLETS
 ========================================= */
 
 @media (max-width: 1100px) {
@@ -708,7 +774,7 @@ a {
 }
 
 /* =========================================
-   RESPONSIVE - MÓVILES GRANDES
+   MÓVILES GRANDES
 ========================================= */
 
 @media (max-width: 800px) {
@@ -744,7 +810,7 @@ a {
 }
 
 /* =========================================
-   RESPONSIVE - MÓVILES PEQUEÑOS
+   MÓVILES PEQUEÑOS
 ========================================= */
 
 @media (max-width: 550px) {
@@ -757,21 +823,20 @@ a {
         font-size: 39px;
     }
 
-    /* Categorías */
-
     .genre-tabs {
         display: flex;
         width: 100%;
         gap: 7px;
-        padding: 0;
-        margin-bottom: 28px;
 
         flex-wrap: nowrap;
         overflow-x: auto;
         overflow-y: hidden;
 
+        padding: 0 0 7px;
+        margin-bottom: 28px;
+
         scrollbar-width: none;
-        padding-bottom: 5px;
+        -webkit-overflow-scrolling: touch;
     }
 
     .genre-tabs::-webkit-scrollbar {
@@ -780,8 +845,8 @@ a {
 
     .genre-tab {
         flex: 0 0 auto;
-        min-height: 39px;
-        padding: 9px 14px;
+        min-height: 38px;
+        padding: 8px 13px;
         font-size: 12px;
     }
 
@@ -818,10 +883,35 @@ a {
         font-size: 27px;
     }
 
+    /* Modal en teléfonos */
+
+    .sample-modal {
+        padding: 10px;
+    }
+
+    .sample-modal-content {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    .sample-modal-header {
+        min-height: 52px;
+        padding: 8px 12px;
+    }
+
+    .sample-modal-header h2 {
+        font-size: 14px;
+    }
+
+    .sample-close-button {
+        width: 34px;
+        height: 34px;
+    }
+
 }
 
 /* =========================================
-   RESPONSIVE - MÓVILES MUY PEQUEÑOS
+   TELÉFONOS MUY PEQUEÑOS
 ========================================= */
 
 @media (max-width: 380px) {
@@ -836,7 +926,43 @@ a {
 
     .genre-tab {
         font-size: 11px;
-        padding: 9px 12px;
+        padding: 8px 11px;
+    }
+
+}
+
+/* =========================================
+   TELÉFONOS EN HORIZONTAL
+========================================= */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    .sample-modal {
+        padding: 6px;
+    }
+
+    .sample-modal-content {
+        width: min(850px, 100%);
+    }
+
+    .sample-modal-header {
+        min-height: 40px;
+        padding: 5px 12px;
+    }
+
+    .sample-modal-header h2 {
+        font-size: 13px;
+    }
+
+    .sample-close-button {
+        width: 30px;
+        height: 30px;
+        font-size: 21px;
+    }
+
+    .sample-video-container {
+        max-height: calc(100dvh - 65px);
+        aspect-ratio: 16 / 9;
     }
 
 }
