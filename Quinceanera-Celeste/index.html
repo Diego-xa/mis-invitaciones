@@ -1,0 +1,693 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#b9dafa">
+<title>Mis XV Años | Invitación</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #a9cfee;
+  --light: #eaf5ff;
+  --dark: #426584;
+  --gold: #c4a66a;
+  --white: #ffffff;
+  --text: #58728a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: #f5faff;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+button, a { font: inherit; }
+
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 20px;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(209,231,250,.65), rgba(237,247,255,.88)),
+    url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85')
+    center/cover;
+}
+
+.hero::before, .hero::after {
+  content: "✧";
+  position: absolute;
+  color: white;
+  font-size: 90px;
+  opacity: .6;
+  animation: float 5s ease-in-out infinite;
+}
+
+.hero::before { top: 10%; left: 10%; }
+.hero::after { bottom: 12%; right: 10%; animation-delay: 2s; }
+
+.hero-content {
+  width: min(100%, 620px);
+  padding: 55px 25px;
+  border: 1px solid rgba(255,255,255,.85);
+  outline: 1px solid rgba(196,166,106,.5);
+  outline-offset: -12px;
+  background: rgba(255,255,255,.52);
+  backdrop-filter: blur(8px);
+  animation: appear 1.5s ease both;
+}
+
+.eyebrow {
+  letter-spacing: 5px;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--dark);
+}
+
+.hero h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(65px, 13vw, 110px);
+  font-weight: 400;
+  color: #5e87aa;
+  line-height: 1.3;
+  margin: 15px 0;
+}
+
+.hero h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  letter-spacing: 5px;
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.hero p {
+  margin-top: 22px;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.scroll {
+  margin-top: 35px;
+  display: inline-block;
+  color: var(--dark);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 8px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+section {
+  padding: 85px 20px;
+  text-align: center;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+}
+
+.section-label {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 10px;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 6vw, 43px);
+  color: var(--dark);
+  font-weight: 400;
+  margin-bottom: 22px;
+}
+
+.script {
+  font-family: 'Great Vibes', cursive;
+  font-size: 43px;
+  color: #8bb5da;
+}
+
+.message {
+  max-width: 620px;
+  margin: auto;
+  line-height: 2.2;
+  font-size: 14px;
+  font-weight: 300;
+}
+
+.divider {
+  width: 80px;
+  height: 1px;
+  background: var(--gold);
+  margin: 30px auto;
+}
+
+.countdown-section {
+  background: linear-gradient(135deg, #d8ebfc, #eff7ff);
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  max-width: 620px;
+  margin: 40px auto 0;
+}
+
+.time-box {
+  background: rgba(255,255,255,.75);
+  padding: 25px 8px;
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: 0 8px 25px rgba(80,120,160,.08);
+}
+
+.time-box strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(25px, 6vw, 42px);
+  font-weight: 400;
+  color: #628caf;
+}
+
+.time-box span {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 10px;
+  text-transform: uppercase;
+}
+
+.date {
+  margin-top: 30px;
+  font-family: 'Playfair Display', serif;
+  color: var(--dark);
+  font-size: 20px;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.detail-card {
+  background: white;
+  padding: 35px 20px;
+  box-shadow: 0 10px 35px rgba(80,120,160,.07);
+  border: 1px solid #e7f0f8;
+}
+
+.detail-icon {
+  font-size: 30px;
+  margin-bottom: 18px;
+}
+
+.detail-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--dark);
+  margin-bottom: 12px;
+}
+
+.detail-card p {
+  font-size: 12px;
+  line-height: 2;
+}
+
+.button {
+  display: inline-block;
+  background: #85acd0;
+  color: white;
+  text-decoration: none;
+  padding: 14px 25px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: none;
+  margin-top: 22px;
+  transition: .3s;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #5e87aa;
+  transform: translateY(-3px);
+}
+
+.map-section {
+  background: #edf6ff;
+}
+
+.map-frame {
+  margin: 35px auto 0;
+  width: 100%;
+  height: 350px;
+  border: 7px solid white;
+  box-shadow: 0 10px 35px rgba(80,120,160,.1);
+}
+
+.map-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.dress-code {
+  background: white;
+}
+
+.color-circles {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 25px 0;
+}
+
+.circle {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 0 0 1px #dce9f5;
+}
+
+.gallery {
+  background: linear-gradient(#edf6ff, #fff);
+}
+
+.photo-placeholder {
+  height: 320px;
+  max-width: 520px;
+  margin: 30px auto;
+  overflow: hidden;
+  background: #d9eafa;
+}
+
+.photo-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rsvp {
+  background: linear-gradient(135deg, #dceeff, #f5faff);
+}
+
+.rsvp-box {
+  max-width: 580px;
+  margin: 35px auto 0;
+  padding: 40px 25px;
+  background: rgba(255,255,255,.8);
+  border: 1px solid white;
+}
+
+footer {
+  background: #628caf;
+  color: white;
+  text-align: center;
+  padding: 55px 20px;
+}
+
+footer .script {
+  color: white;
+  font-size: 50px;
+}
+
+footer p {
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 15px;
+}
+
+.fade {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.fade.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-15px) rotate(15deg); }
+}
+
+@media(max-width:600px) {
+  section { padding: 65px 18px; }
+  .countdown { gap: 7px; }
+  .time-box { padding: 20px 4px; }
+  .time-box span { font-size: 8px; letter-spacing: 1px; }
+  .details-grid { grid-template-columns: 1fr; }
+  .map-frame { height: 280px; }
+  .hero-content { padding: 50px 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PORTADA -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Una noche para recordar</div>
+    <h1 id="heroName">Valentina</h1>
+    <h2>MIS XV AÑOS</h2>
+    <div class="divider"></div>
+    <p>
+      Hay momentos en la vida que imaginamos
+      con ilusión y esperamos con el corazón.
+      <br><br>
+      Hoy quiero compartir contigo uno de los
+      días más especiales de mi vida.
+    </p>
+    <a href="#invitacion" class="scroll">Descubre mi invitación ↓</a>
+  </div>
+</header>
+
+<!-- MENSAJE -->
+<section id="invitacion">
+  <div class="container fade">
+    <div class="section-label">Con mucho cariño</div>
+    <h2 class="section-title">¡Estás invitado!</h2>
+    <p class="message">
+      Con la bendición de Dios y el amor de mi familia,
+      me llena de felicidad invitarte a celebrar mis
+      quince años. Será una noche llena de magia,
+      alegría y recuerdos inolvidables.
+      <br><br>
+      Tu presencia hará que este sueño sea aún
+      más especial.
+    </p>
+    <div class="divider"></div>
+    <div class="script">Te espero con mucha ilusión</div>
+  </div>
+</section>
+
+<!-- CONTADOR -->
+<section class="countdown-section">
+  <div class="container fade">
+    <div class="section-label">La cuenta regresiva comienza</div>
+    <h2 class="section-title">Falta muy poco</h2>
+    <div class="countdown">
+      <div class="time-box">
+        <strong id="days">00</strong>
+        <span>Días</span>
+      </div>
+      <div class="time-box">
+        <strong id="hours">00</strong>
+        <span>Horas</span>
+      </div>
+      <div class="time-box">
+        <strong id="minutes">00</strong>
+        <span>Minutos</span>
+      </div>
+      <div class="time-box">
+        <strong id="seconds">00</strong>
+        <span>Segundos</span>
+      </div>
+    </div>
+    <div class="date" id="dateText"></div>
+    <p id="countdownMessage" style="margin-top:18px;font-size:13px"></p>
+  </div>
+</section>
+
+<!-- EVENTO -->
+<section>
+  <div class="container fade">
+    <div class="section-label">Celebremos juntos</div>
+    <h2 class="section-title">Detalles del evento</h2>
+
+    <div class="details-grid">
+      <div class="detail-card">
+        <div class="detail-icon">✧</div>
+        <h3>Ceremonia</h3>
+        <p id="ceremonyTime">6:00 p. m.</p>
+        <p id="ceremonyPlace">Parroquia Santa María</p>
+      </div>
+
+      <div class="detail-card">
+        <div class="detail-icon">♡</div>
+        <h3>Recepción</h3>
+        <p id="partyTime">7:30 p. m.</p>
+        <p id="partyPlace">Salón de eventos Celestial</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UBICACIÓN -->
+<section class="map-section">
+  <div class="container fade">
+    <div class="section-label">No te pierdas este día</div>
+    <h2 class="section-title">¿Dónde nos vemos?</h2>
+    <p class="message" id="addressText">
+      Salón de eventos Celestial
+    </p>
+
+    <div class="map-frame">
+      <iframe id="mapFrame"
+        title="Ubicación del evento"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+    <a id="mapButton" class="button" target="_blank"
+       rel="noopener noreferrer">
+       Abrir en Google Maps ↗
+    </a>
+  </div>
+</section>
+
+<!-- VESTIMENTA -->
+<section class="dress-code">
+  <div class="container fade">
+    <div class="section-label">Un detalle especial</div>
+    <h2 class="section-title">Código de vestimenta</h2>
+    <div class="script">Formal elegante</div>
+    <p class="message">
+      Te invitamos a vestir tus mejores galas
+      para compartir una noche inolvidable.
+    </p>
+    <div class="color-circles">
+      <div class="circle" style="background:#b9dafa"></div>
+      <div class="circle" style="background:#e9f3fc"></div>
+      <div class="circle" style="background:#c4a66a"></div>
+      <div class="circle" style="background:#ffffff"></div>
+    </div>
+    <p style="font-size:11px;letter-spacing:1px">
+      Por favor, evita el color celeste reservado para la quinceañera.
+    </p>
+  </div>
+</section>
+
+<!-- FOTOGRAFÍA -->
+<section class="gallery">
+  <div class="container fade">
+    <div class="section-label">Mis recuerdos</div>
+    <h2 class="section-title">Un sueño hecho realidad</h2>
+    <div class="photo-placeholder">
+      <img id="mainPhoto"
+        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=85"
+        alt="Fotografía de la quinceañera">
+    </div>
+    <p class="script">Una noche mágica</p>
+  </div>
+</section>
+
+<!-- CONFIRMACION -->
+<section class="rsvp">
+  <div class="container fade">
+    <div class="section-label">Tu presencia es importante</div>
+    <h2 class="section-title">¿Nos acompañas?</h2>
+    <div class="rsvp-box">
+      <p class="message">
+        Nos encantaría contar contigo.
+        Confirma tu asistencia para que podamos
+        esperarte con mucha alegría.
+      </p>
+      <a id="rsvpButton" class="button" target="_blank"
+         rel="noopener noreferrer">
+        Confirmar asistencia por WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PIE -->
+<footer>
+  <div class="script" id="footerName">Valentina</div>
+  <p>MIS XV AÑOS · UNA NOCHE INOLVIDABLE</p>
+  <p style="margin-top:25px;letter-spacing:1px">
+    Gracias por formar parte de mi historia ♡
+  </p>
+</footer>
+
+<script>
+/* ==================================================
+   1. PERSONALIZACIÓN DE LA INVITACIÓN
+   Modifica estos datos para cada cliente.
+================================================== */
+
+const CONFIG = {
+  nombre: "Valentina",
+
+  // Formato: AAAA-MM-DDTHH:MM:SS
+  fecha: "2027-06-20T19:00:00",
+
+  fechaVisible: "20 de junio de 2027",
+
+  horaCeremonia: "6:00 p. m.",
+  lugarCeremonia: "Parroquia Santa María",
+
+  horaRecepcion: "7:30 p. m.",
+  lugarRecepcion: "Salón de eventos Celestial",
+
+  // Escribe la dirección real del evento.
+  direccion: "Salón de eventos Celestial, Lima, Perú",
+
+  // Número con código de país, sin + ni espacios.
+  whatsapp: "51999999999",
+
+  // Foto personal opcional. Déjalo vacío para usar la foto de ejemplo.
+  foto: ""
+};
+
+/* ==================================================
+   2. CARGAR LOS DATOS
+================================================== */
+
+document.getElementById("heroName").textContent = CONFIG.nombre;
+document.getElementById("footerName").textContent = CONFIG.nombre;
+document.getElementById("ceremonyTime").textContent = CONFIG.horaCeremonia;
+document.getElementById("ceremonyPlace").textContent = CONFIG.lugarCeremonia;
+document.getElementById("partyTime").textContent = CONFIG.horaRecepcion;
+document.getElementById("partyPlace").textContent = CONFIG.lugarRecepcion;
+document.getElementById("dateText").textContent = CONFIG.fechaVisible;
+document.getElementById("addressText").textContent = CONFIG.direccion;
+
+if (CONFIG.foto.trim() !== "") {
+  document.getElementById("mainPhoto").src = CONFIG.foto;
+}
+
+/* ==================================================
+   3. GOOGLE MAPS
+================================================== */
+
+const mapQuery = encodeURIComponent(CONFIG.direccion);
+
+document.getElementById("mapFrame").src =
+  `https://www.google.com/maps?q=${mapQuery}&output=embed`;
+
+document.getElementById("mapButton").href =
+  `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+
+/* ==================================================
+   4. CONFIRMACION POR WHATSAPP
+================================================== */
+
+const whatsappMessage =
+  `¡Hola! Confirmo mi asistencia a los XV años de ${CONFIG.nombre}.`;
+
+document.getElementById("rsvpButton").href =
+  `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(whatsappMessage)}`;
+
+/* ==================================================
+   5. CONTADOR REGRESIVO
+================================================== */
+
+const eventDate = new Date(CONFIG.fecha).getTime();
+
+function updateCountdown() {
+  const now = Date.now();
+  const difference = eventDate - now;
+
+  if (!Number.isFinite(eventDate)) {
+    document.getElementById("countdownMessage").textContent =
+      "Revisa la fecha configurada.";
+    return;
+  }
+
+  if (difference <= 0) {
+    document.getElementById("days").textContent = "00";
+    document.getElementById("hours").textContent = "00";
+    document.getElementById("minutes").textContent = "00";
+    document.getElementById("seconds").textContent = "00";
+
+    document.getElementById("countdownMessage").textContent =
+      difference > -86400000
+        ? "¡Hoy es el gran día! ♡"
+        : "¡Gracias por celebrar este momento especial!";
+    return;
+  }
+
+  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((difference / (1000 * 60)) % 60);
+  const seconds = Math.floor((difference / 1000) % 60);
+
+  document.getElementById("days").textContent = String(days).padStart(2,"0");
+  document.getElementById("hours").textContent = String(hours).padStart(2,"0");
+  document.getElementById("minutes").textContent = String(minutes).padStart(2,"0");
+  document.getElementById("seconds").textContent = String(seconds).padStart(2,"0");
+
+  document.getElementById("countdownMessage").textContent =
+    "Cada segundo nos acerca a una noche inolvidable.";
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* ==================================================
+   6. ANIMACIONES AL DESPLAZARSE
+================================================== */
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".fade").forEach(element => {
+  observer.observe(element);
+});
+</script>
+
+</body>
+</html>

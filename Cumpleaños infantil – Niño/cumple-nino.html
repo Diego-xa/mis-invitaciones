@@ -1,0 +1,1122 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#dff5ff">
+
+    <title>¡Estás invitado a mi cumpleaños!</title>
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==================================================
+           1. CONFIGURACIÓN GENERAL
+        ================================================== */
+
+        :root {
+            --celeste: #a9e4f8;
+            --celeste-claro: #e8f9ff;
+            --azul: #55b8df;
+            --azul-oscuro: #267fa9;
+            --blanco: #ffffff;
+            --texto: #426477;
+            --amarillo: #ffe69a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: #eaf9ff;
+            color: var(--texto);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* ==================================================
+           2. FONDO Y BURBUJAS ANIMADAS
+        ================================================== */
+
+        .bubble-background {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.8);
+            background: radial-gradient(
+                circle at 30% 25%,
+                rgba(255,255,255,0.95),
+                rgba(255,255,255,0.18) 35%,
+                rgba(123,216,255,0.12) 70%
+            );
+            box-shadow:
+                inset -5px -5px 12px rgba(255,255,255,0.3),
+                0 0 12px rgba(255,255,255,0.3);
+            animation: floatBubble linear infinite;
+        }
+
+        .bubble::after {
+            content: "";
+            position: absolute;
+            top: 18%;
+            left: 22%;
+            width: 20%;
+            height: 12%;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.9);
+            transform: rotate(-35deg);
+        }
+
+        @keyframes floatBubble {
+            0% {
+                transform: translateY(0) translateX(0) scale(0.8);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            85% {
+                opacity: 0.65;
+            }
+            100% {
+                transform: translateY(-115vh) translateX(35px) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* ==================================================
+           3. CONTENEDOR PRINCIPAL
+        ================================================== */
+
+        main {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        section {
+            width: 100%;
+            padding: 65px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-content {
+            width: 100%;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .eyebrow {
+            color: var(--azul-oscuro);
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 8vw, 3rem);
+            color: var(--azul-oscuro);
+            margin-bottom: 18px;
+            line-height: 1.15;
+        }
+
+        .section-text {
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        /* ==================================================
+           4. PORTADA
+        ================================================== */
+
+        .hero {
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 55px 22px;
+            background:
+                radial-gradient(circle at 15% 20%, #ffffff 0 4%, transparent 5%),
+                radial-gradient(circle at 85% 75%, #ffffff 0 5%, transparent 6%),
+                linear-gradient(155deg, #dff7ff, #aee6fa, #d9f5ff);
+            overflow: hidden;
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.25);
+            filter: blur(3px);
+        }
+
+        .hero::before {
+            top: -100px;
+            left: -100px;
+        }
+
+        .hero::after {
+            bottom: -120px;
+            right: -100px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 520px;
+        }
+
+        .hero-small {
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: var(--azul-oscuro);
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: clamp(3.2rem, 15vw, 5.5rem);
+            line-height: 1;
+            color: #318eb8;
+            margin: 18px 0;
+            text-shadow: 3px 4px 0 rgba(255,255,255,0.8);
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #56849a;
+        }
+
+        .hero-decoration {
+            font-size: 2.8rem;
+            margin: 25px 0;
+            animation: gentleBounce 3s ease-in-out infinite;
+        }
+
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .scroll-button {
+            display: inline-block;
+            text-decoration: none;
+            margin-top: 30px;
+            background: white;
+            color: var(--azul-oscuro);
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 800;
+            box-shadow: 0 7px 20px rgba(40,130,170,0.12);
+            transition: transform 0.3s;
+        }
+
+        .scroll-button:active {
+            transform: scale(0.96);
+        }
+
+        /* ==================================================
+           5. MENSAJE Y FOTOGRAFÍAS
+        ================================================== */
+
+        .message-section {
+            background: #f7fdff;
+        }
+
+        .message-card {
+            background: white;
+            padding: 30px 23px;
+            border-radius: 28px;
+            box-shadow: 0 12px 35px rgba(80,160,190,0.10);
+            border: 1px solid #e2f5fc;
+        }
+
+        .message-card p {
+            font-size: 1.05rem;
+            line-height: 1.9;
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+            margin-top: 28px;
+        }
+
+        .photo {
+            height: 190px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 22px;
+            border: 5px solid white;
+            box-shadow: 0 8px 22px rgba(50,130,170,0.13);
+            background: #d5f2fc;
+        }
+
+        .photo:first-child {
+            grid-column: span 2;
+            height: 260px;
+        }
+
+        .photo-caption {
+            font-size: 0.82rem;
+            color: #77a9bd;
+            margin-top: 15px;
+        }
+
+        /* ==================================================
+           6. CUENTA REGRESIVA
+        ================================================== */
+
+        .countdown-section {
+            background: linear-gradient(145deg, #bceafa, #e5f9ff);
+        }
+
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 9px;
+            margin-top: 28px;
+        }
+
+        .time-box {
+            background: rgba(255,255,255,0.9);
+            border-radius: 18px;
+            padding: 17px 5px;
+            box-shadow: 0 7px 18px rgba(70,150,190,0.1);
+        }
+
+        .time-box strong {
+            display: block;
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(1.6rem, 7vw, 2.4rem);
+            color: #318eb8;
+        }
+
+        .time-box span {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #79a7b9;
+        }
+
+        /* ==================================================
+           7. DATOS DEL CUMPLEAÑOS
+        ================================================== */
+
+        .details-section {
+            background: #f8fdff;
+        }
+
+        .details-card {
+            background: white;
+            border-radius: 30px;
+            padding: 30px 22px;
+            box-shadow: 0 10px 30px rgba(70,150,190,0.10);
+            border: 1px solid #e5f5fb;
+        }
+
+        .birthday-name {
+            font-size: clamp(2.5rem, 11vw, 3.7rem);
+            color: #318eb8;
+            margin-bottom: 4px;
+        }
+
+        .birthday-age {
+            display: inline-block;
+            background: #fff0b9;
+            color: #9c7b2b;
+            padding: 9px 23px;
+            border-radius: 30px;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .detail-item {
+            padding: 17px 8px;
+            border-top: 1px solid #eaf5f9;
+        }
+
+        .detail-item span {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #80afc2;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .detail-item strong {
+            display: block;
+            font-size: 1.08rem;
+            color: #426477;
+        }
+
+        /* ==================================================
+           8. MENSAJE DE BIENVENIDA
+        ================================================== */
+
+        .welcome-section {
+            background: linear-gradient(160deg, #dff7ff, #b4e8fa);
+            padding-top: 75px;
+            padding-bottom: 75px;
+        }
+
+        .welcome-card {
+            background: rgba(255,255,255,0.85);
+            padding: 38px 23px;
+            border-radius: 35px;
+            box-shadow: 0 12px 30px rgba(70,150,190,0.10);
+        }
+
+        .welcome-title {
+            font-size: clamp(2.8rem, 12vw, 4.2rem);
+            color: #318eb8;
+            line-height: 1.1;
+        }
+
+        .welcome-subtitle {
+            font-size: 1.1rem;
+            margin-top: 15px;
+            font-weight: 700;
+            line-height: 1.7;
+        }
+
+        /* ==================================================
+           9. CARITAS PINTADAS
+        ================================================== */
+
+        .activities-section {
+            background: #f8fdff;
+        }
+
+        .activity-card {
+            background: white;
+            border-radius: 28px;
+            padding: 30px 22px;
+            box-shadow: 0 10px 28px rgba(70,150,190,0.10);
+            border: 1px solid #e5f5fb;
+        }
+
+        .activity-illustration {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .activity-title {
+            font-size: 2rem;
+            color: #318eb8;
+            margin-bottom: 12px;
+        }
+
+        .activity-highlight {
+            display: inline-block;
+            background: #fff0b9;
+            color: #98772b;
+            font-weight: 800;
+            padding: 10px 18px;
+            border-radius: 30px;
+            margin-top: 20px;
+        }
+
+        /* ==================================================
+           10. UBICACIÓN Y GOOGLE MAPS
+        ================================================== */
+
+        .location-section {
+            background: linear-gradient(160deg, #c5edfb, #e8f9ff);
+        }
+
+        .map-card {
+            background: white;
+            padding: 12px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(70,150,190,0.13);
+        }
+
+        .map-card iframe {
+            width: 100%;
+            height: 320px;
+            border: 0;
+            border-radius: 17px;
+        }
+
+        .map-address {
+            font-weight: 700;
+            margin: 18px 0;
+            line-height: 1.6;
+        }
+
+        .map-button {
+            display: inline-block;
+            background: #318eb8;
+            color: white;
+            text-decoration: none;
+            padding: 15px 26px;
+            border-radius: 50px;
+            font-weight: 800;
+            box-shadow: 0 7px 18px rgba(40,130,170,0.2);
+        }
+
+        /* ==================================================
+           11. PIE DE PÁGINA
+        ================================================== */
+
+        footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 30px 20px;
+            background: #318eb8;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        footer strong {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.25rem;
+        }
+
+        /* ==================================================
+           12. ANIMACIONES AL DESPLAZARSE
+        ================================================== */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==================================================
+           13. ADAPTACIÓN PARA TABLETS Y PC
+        ================================================== */
+
+        @media (min-width: 700px) {
+            section {
+                padding: 85px 30px;
+            }
+
+            .hero {
+                min-height: 750px;
+            }
+
+            .message-card,
+            .details-card,
+            .welcome-card,
+            .activity-card {
+                padding: 42px;
+            }
+
+            .photo-gallery {
+                gap: 20px;
+            }
+
+            .photo {
+                height: 240px;
+            }
+
+            .photo:first-child {
+                height: 360px;
+            }
+
+            .map-card iframe {
+                height: 400px;
+            }
+        }
+
+        /* Respeta la preferencia de movimiento reducido */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Burbujas decorativas -->
+    <div class="bubble-background" id="bubbleBackground"></div>
+
+    <main>
+
+        <!-- ==============================================
+             SECCIÓN 1: PORTADA
+        =============================================== -->
+
+        <section class="hero" id="inicio">
+            <div class="hero-content">
+
+                <p class="hero-small">Una celebración especial</p>
+
+                <h1 class="hero-title">
+                    ¡Estás<br>invitado!
+                </h1>
+
+                <p class="hero-subtitle">
+                    Tengo una celebración muy especial
+                    y quiero compartirla contigo.
+                </p>
+
+                <div class="hero-decoration">○ ◌ ○</div>
+
+                <a href="#mensaje" class="scroll-button">
+                    Descubre la invitación ↓
+                </a>
+
+            </div>
+        </section>
+
+
+        <!-- ==============================================
+             SECCIÓN 2: MENSAJE Y FOTOGRAFÍAS
+        =============================================== -->
+
+        <section class="message-section" id="mensaje">
+
+            <div class="section-content reveal">
+
+                <p class="eyebrow">Un día para recordar</p>
+
+                <h2 class="section-title">
+                    ¡Quiero compartirlo contigo!
+                </h2>
+
+                <div class="message-card">
+
+                    <p id="mensajePersonalizado">
+                        Cada sonrisa, cada juego y cada pequeño
+                        momento hacen que crecer sea una aventura
+                        maravillosa.
+
+                        Este día es muy especial para mí, porque
+                        celebro un año más de vida rodeado de las
+                        personas que quiero.
+
+                        Me encantaría que formaras parte de este
+                        recuerdo y que juntos compartamos una tarde
+                        llena de alegría, cariño y diversión.
+                    </p>
+
+                    <div class="photo-gallery">
+
+                        <img
+                            class="photo"
+                            id="fotoPrincipal"
+                            src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=900"
+                            alt="Fotografía del cumpleañero"
+                        >
+
+                        <img
+                            class="photo"
+                            id="fotoSecundaria1"
+                            src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600"
+                            alt="Recuerdo especial"
+                        >
+
+                        <img
+                            class="photo"
+                            id="fotoSecundaria2"
+                            src="https://images.unsplash.com/photo-1472162072942-cd5147eb3902?w=600"
+                            alt="Un momento especial"
+                        >
+
+                    </div>
+
+                    <p class="photo-caption">
+                        Pequeños momentos que hacen grandes recuerdos.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================================
+             SECCIÓN 3: CUENTA REGRESIVA
+        =============================================== -->
+
+        <section class="countdown-section">
+
+            <div class="section-content reveal">
+
+                <p class="eyebrow">La diversión está cerca</p>
+
+                <h2 class="section-title">
+                    ¡Falta muy poquito!
+                </h2>
+
+                <p class="section-text">
+                    Comienza la cuenta regresiva para nuestro
+                    gran día.
+                </p>
+
+                <div class="countdown">
+
+                    <div class="time-box">
+                        <strong id="days">00</strong>
+                        <span>Días</span>
+                    </div>
+
+                    <div class="time-box">
+                        <strong id="hours">00</strong>
+                        <span>Horas</span>
+                    </div>
+
+                    <div class="time-box">
+                        <strong id="minutes">00</strong>
+                        <span>Minutos</span>
+                    </div>
+
+                    <div class="time-box">
+                        <strong id="seconds">00</strong>
+                        <span>Segundos</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================================
+             SECCIÓN 4: DATOS DEL CUMPLEAÑOS
+        =============================================== -->
+
+        <section class="details-section" id="detalles">
+
+            <div class="section-content reveal">
+
+                <p class="eyebrow">Guarda la fecha</p>
+
+                <h2 class="section-title">
+                    ¡Mi cumpleaños!
+                </h2>
+
+                <div class="details-card">
+
+                    <h3 class="birthday-name" id="nombreNino">
+                        Mateo
+                    </h3>
+
+                    <div class="birthday-age">
+                        ¡Cumplo <span id="edadNino">5</span> añitos!
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Fecha</span>
+                        <strong id="fechaEvento">20 de junio de 2027</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Hora</span>
+                        <strong id="horaEvento">3:00 p. m.</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Lugar</span>
+                        <strong id="lugarEvento">Salón de fiestas</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================================
+             SECCIÓN 5: TE ESPERAMOS
+        =============================================== -->
+
+        <section class="welcome-section">
+
+            <div class="section-content reveal">
+
+                <div class="welcome-card">
+
+                    <p class="eyebrow">Una tarde inolvidable</p>
+
+                    <h2 class="welcome-title">
+                        ¡Te esperamos!
+                    </h2>
+
+                    <p class="welcome-subtitle">
+                        Ven a pasar un momento divertido,
+                        lleno de juegos, risas y mucha alegría.
+
+                        ¡No faltes a esta gran aventura!
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================================
+             SECCIÓN 6: ACTIVIDAD ESPECIAL
+        =============================================== -->
+
+        <section class="activities-section">
+
+            <div class="section-content reveal">
+
+                <p class="eyebrow">¡Habrá mucha diversión!</p>
+
+                <h2 class="section-title">
+                    Una sorpresa especial
+                </h2>
+
+                <div class="activity-card">
+
+                    <div class="activity-illustration">
+                        ✨
+                    </div>
+
+                    <h3 class="activity-title">
+                        ¡Caritas pintadas!
+                    </h3>
+
+                    <p class="section-text">
+                        Prepárate para convertirte en tu personaje
+                        favorito. Habrá colores, imaginación y
+                        mucha diversión para los pequeños.
+                    </p>
+
+                    <div class="activity-highlight">
+                        ¡Ven con muchas ganas de jugar!
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================================
+             SECCIÓN 7: GOOGLE MAPS
+        =============================================== -->
+
+        <section class="location-section" id="ubicacion">
+
+            <div class="section-content reveal">
+
+                <p class="eyebrow">¡Te esperamos!</p>
+
+                <h2 class="section-title">
+                    ¿Dónde será la fiesta?
+                </h2>
+
+                <div class="map-card">
+
+                    <iframe
+                        id="mapa"
+                        src=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Ubicación del cumpleaños">
+                    </iframe>
+
+                    <p class="map-address" id="direccionTexto">
+                        Dirección del evento
+                    </p>
+
+                    <a
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="map-button"
+                        id="botonMapa">
+                        Cómo llegar con Google Maps
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==============================================
+         PIE DE PÁGINA
+    =============================================== -->
+
+    <footer>
+
+        <strong>¡Gracias por ser parte de este día!</strong>
+
+        <p>Con mucho cariño, te esperamos.</p>
+
+    </footer>
+
+
+    <script>
+
+        /* ==================================================
+           1. DATOS PERSONALIZABLES DE LA INVITACIÓN
+
+           En cada nuevo pedido solo cambiaremos estos datos.
+        ================================================== */
+
+        const CONFIG = {
+
+            nombre: "Mateo",
+
+            edad: 5,
+
+            // Formato: AÑO-MES-DÍA THORA:MINUTOS:SEGUNDOS
+            // Ejemplo: 2027-06-20T15:00:00
+            fecha: "2027-06-20T15:00:00",
+
+            fechaVisible: "20 de junio de 2027",
+
+            hora: "3:00 p. m.",
+
+            lugar: "Salón de fiestas",
+
+            direccion: "Plaza de Armas de Lima, Perú",
+
+            mensaje:
+                "Cada sonrisa, cada juego y cada pequeño momento hacen que crecer sea una aventura maravillosa. Este día es muy especial para mí, porque celebro un año más de vida rodeado de las personas que quiero. Me encantaría que formaras parte de este recuerdo y que juntos compartamos una tarde llena de alegría, cariño y diversión.",
+
+            // Reemplaza estas direcciones por las fotos autorizadas
+            // del niño. También puedes usar rutas locales.
+            fotoPrincipal:
+                "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=900",
+
+            fotoSecundaria1:
+                "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600",
+
+            fotoSecundaria2:
+                "https://images.unsplash.com/photo-1472162072942-cd5147eb3902?w=600"
+
+        };
+
+
+        /* ==================================================
+           2. COLOCAR LOS DATOS EN LA PÁGINA
+        ================================================== */
+
+        document.getElementById("nombreNino").textContent =
+            CONFIG.nombre;
+
+        document.getElementById("edadNino").textContent =
+            CONFIG.edad;
+
+        document.getElementById("fechaEvento").textContent =
+            CONFIG.fechaVisible;
+
+        document.getElementById("horaEvento").textContent =
+            CONFIG.hora;
+
+        document.getElementById("lugarEvento").textContent =
+            CONFIG.lugar;
+
+        document.getElementById("mensajePersonalizado").textContent =
+            CONFIG.mensaje;
+
+        document.getElementById("fotoPrincipal").src =
+            CONFIG.fotoPrincipal;
+
+        document.getElementById("fotoSecundaria1").src =
+            CONFIG.fotoSecundaria1;
+
+        document.getElementById("fotoSecundaria2").src =
+            CONFIG.fotoSecundaria2;
+
+
+        /* ==================================================
+           3. GENERAR GOOGLE MAPS AUTOMÁTICAMENTE
+        ================================================== */
+
+        const direccionCodificada =
+            encodeURIComponent(CONFIG.direccion);
+
+        document.getElementById("direccionTexto").textContent =
+            CONFIG.direccion;
+
+        document.getElementById("mapa").src =
+            `https://www.google.com/maps?q=${direccionCodificada}&output=embed`;
+
+        document.getElementById("botonMapa").href =
+            `https://www.google.com/maps/search/?api=1&query=${direccionCodificada}`;
+
+
+        /* ==================================================
+           4. CREAR BURBUJAS FLOTANTES
+        ================================================== */
+
+        const bubbleContainer =
+            document.getElementById("bubbleBackground");
+
+        // Generamos burbujas con tamaños y tiempos aleatorios.
+        for (let i = 0; i < 22; i++) {
+
+            const bubble = document.createElement("div");
+
+            bubble.classList.add("bubble");
+
+            const size = Math.random() * 35 + 12;
+
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+
+            bubble.style.left = `${Math.random() * 100}%`;
+
+            bubble.style.animationDuration =
+                `${Math.random() * 12 + 10}s`;
+
+            bubble.style.animationDelay =
+                `${Math.random() * 15}s`;
+
+            bubbleContainer.appendChild(bubble);
+
+        }
+
+
+        /* ==================================================
+           5. CUENTA REGRESIVA
+        ================================================== */
+
+        const fechaCumpleanos = new Date(CONFIG.fecha).getTime();
+
+        function actualizarCuentaRegresiva() {
+
+            const ahora = new Date().getTime();
+
+            const diferencia = fechaCumpleanos - ahora;
+
+            if (isNaN(fechaCumpleanos)) {
+                document.querySelector(".countdown").innerHTML =
+                    "Configura una fecha válida para el evento.";
+                return;
+            }
+
+            if (diferencia <= 0) {
+
+                document.querySelector(".countdown").innerHTML =
+                    "<h3>¡Hoy es el gran día!</h3>";
+
+                return;
+            }
+
+            const dias = Math.floor(
+                diferencia / (1000 * 60 * 60 * 24)
+            );
+
+            const horas = Math.floor(
+                (diferencia / (1000 * 60 * 60)) % 24
+            );
+
+            const minutos = Math.floor(
+                (diferencia / (1000 * 60)) % 60
+            );
+
+            const segundos = Math.floor(
+                (diferencia / 1000) % 60
+            );
+
+            document.getElementById("days").textContent =
+                String(dias).padStart(2, "0");
+
+            document.getElementById("hours").textContent =
+                String(horas).padStart(2, "0");
+
+            document.getElementById("minutes").textContent =
+                String(minutos).padStart(2, "0");
+
+            document.getElementById("seconds").textContent =
+                String(segundos).padStart(2, "0");
+
+        }
+
+        actualizarCuentaRegresiva();
+
+        setInterval(actualizarCuentaRegresiva, 1000);
+
+
+        /* ==================================================
+           6. ANIMACIONES AL DESPLAZARSE
+        ================================================== */
+
+        const elementos =
+            document.querySelectorAll(".reveal");
+
+        const observador = new IntersectionObserver(
+            (entradas) => {
+
+                entradas.forEach((entrada) => {
+
+                    if (entrada.isIntersecting) {
+
+                        entrada.target.classList.add("visible");
+
+                        observador.unobserve(entrada.target);
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.12
+            }
+        );
+
+        elementos.forEach((elemento) => {
+            observador.observe(elemento);
+        });
+
+    </script>
+
+</body>
+</html>

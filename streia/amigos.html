@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestros amigos | Streeia</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-seccion="amigos">
+    <header class="topbar">
+        <a href="index.html" class="logo">STREEIA<span>♡</span></a>
+        <nav>
+            <a href="index.html#club">Club de Fans</a>
+            <a href="index.html#agradecimientos">Agradecimientos</a>
+        </nav>
+        <a class="login-icon page-home-icon" href="index.html" title="Volver al inicio" aria-label="Volver al inicio">⌂</a>
+    </header>
+
+    <main class="section thanks-page">
+        <a class="back-link" href="index.html#agradecimientos">← Volver a la página principal</a>
+
+        <div class="thanks-page-heading">
+            <span class="section-label">CON MUCHO CARIÑO ♡</span>
+            <h1 id="tituloSeccion">Nuestros amigos ♡</h1>
+            <p id="descripcionSeccion">Gracias por hacer especial este espacio.</p>
+        </div>
+
+        <input
+            class="thanks-search"
+            id="buscarAgradecido"
+            type="search"
+            placeholder="Buscar por nombre o usuario de TikTok..."
+            aria-label="Buscar por nombre o usuario de TikTok"
+        >
+
+        <div class="thanks-people" id="listaAgradecidos"></div>
+    </main>
+
+    <footer>
+        <p>Hecho con mucho amor para la comunidad de Streeia ♡</p>
+    </footer>
+
+    <script src="agradecimientos.js"></script>
+</body>
+</html>

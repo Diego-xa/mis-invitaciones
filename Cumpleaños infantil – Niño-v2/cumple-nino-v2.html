@@ -1,0 +1,1340 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b42">
+
+<title>¡Una misión especial!</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+/* =====================================================
+   1. VARIABLES Y CONFIGURACIÓN
+===================================================== */
+
+:root {
+    --red: #ed2638;
+    --red-dark: #bd1429;
+    --blue: #123b83;
+    --blue-light: #2677d9;
+    --yellow: #ffdf45;
+    --white: #ffffff;
+    --dark: #101b42;
+    --text: #26395e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: #edf3ff;
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: 'Bangers', cursive;
+    font-weight: 400;
+    letter-spacing: 2px;
+}
+
+section {
+    width: 100%;
+    padding: 75px 20px;
+    position: relative;
+    text-align: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 680px;
+    margin: auto;
+}
+
+.section-label {
+    color: var(--red);
+    font-size: 0.8rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    color: var(--blue);
+    font-size: clamp(2.7rem, 11vw, 4rem);
+    line-height: 1.05;
+    margin-bottom: 20px;
+}
+
+.section-description {
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+/* =====================================================
+   2. FONDO DE TELARAÑAS
+===================================================== */
+
+.web-decoration {
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    opacity: 0.12;
+    pointer-events: none;
+    background:
+        repeating-conic-gradient(
+            from 0deg,
+            transparent 0deg 14deg,
+            currentColor 15deg 16deg,
+            transparent 17deg 30deg
+        );
+    border-radius: 50%;
+    -webkit-mask: radial-gradient(
+        circle,
+        transparent 0 12%,
+        black 13% 14%,
+        transparent 15% 25%,
+        black 26% 27%,
+        transparent 28% 39%,
+        black 40% 41%,
+        transparent 42% 53%,
+        black 54% 55%,
+        transparent 56%
+    );
+    mask: radial-gradient(
+        circle,
+        transparent 0 12%,
+        black 13% 14%,
+        transparent 15% 25%,
+        black 26% 27%,
+        transparent 28% 39%,
+        black 40% 41%,
+        transparent 42% 53%,
+        black 54% 55%,
+        transparent 56%
+    );
+}
+
+.web-left {
+    top: 0;
+    left: -75px;
+    color: var(--blue);
+}
+
+.web-right {
+    bottom: 0;
+    right: -75px;
+    color: var(--red);
+}
+
+/* =====================================================
+   3. PORTADA DE SUPERHÉROE
+===================================================== */
+
+.hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at center, #2859a8 0%, transparent 55%),
+        linear-gradient(145deg, #101b42, #173d7c 65%, #07152e);
+    color: white;
+    padding: 65px 20px;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.13;
+    background-image: radial-gradient(#fff 1px, transparent 1px);
+    background-size: 19px 19px;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border: 2px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 30px rgba(255,255,255,0.04),
+        0 0 0 60px rgba(255,255,255,0.03);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 550px;
+}
+
+.hero-top {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--dark);
+    padding: 10px 20px;
+    font-weight: 900;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    transform: rotate(-3deg);
+    box-shadow: 4px 4px 0 var(--red);
+}
+
+.hero-symbol {
+    margin: 32px auto 22px;
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 5px solid white;
+    box-shadow: 0 0 0 9px rgba(255,255,255,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.7rem;
+    animation: heroPulse 3s ease-in-out infinite;
+}
+
+@keyframes heroPulse {
+    0%, 100% {
+        transform: scale(1) rotate(-5deg);
+    }
+    50% {
+        transform: scale(1.08) rotate(5deg);
+    }
+}
+
+.hero-title {
+    font-size: clamp(3.7rem, 17vw, 6.7rem);
+    line-height: 0.95;
+    color: var(--yellow);
+    text-shadow:
+        4px 4px 0 var(--red),
+        7px 7px 0 #07152e;
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #e2edff;
+    font-weight: 700;
+}
+
+.hero-button {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    text-decoration: none;
+    font-weight: 900;
+    padding: 16px 30px;
+    margin-top: 30px;
+    border: 3px solid white;
+    border-radius: 8px;
+    box-shadow: 5px 5px 0 var(--yellow);
+    transform: skew(-3deg);
+    transition: transform 0.25s;
+}
+
+.hero-button:active {
+    transform: scale(0.95);
+}
+
+/* Edificios decorativos */
+
+.city {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 95px;
+    display: flex;
+    align-items: end;
+    justify-content: space-around;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.building {
+    width: 13%;
+    background: #07152e;
+    border-radius: 4px 4px 0 0;
+    position: relative;
+}
+
+.building::after {
+    content: "";
+    position: absolute;
+    inset: 12px 8px;
+    background-image: radial-gradient(#ffdf45 2px, transparent 3px);
+    background-size: 15px 18px;
+}
+
+.building:nth-child(1) { height: 55px; }
+.building:nth-child(2) { height: 78px; }
+.building:nth-child(3) { height: 45px; }
+.building:nth-child(4) { height: 88px; }
+.building:nth-child(5) { height: 60px; }
+.building:nth-child(6) { height: 72px; }
+
+/* =====================================================
+   4. MENSAJE Y FOTOGRAFÍAS
+===================================================== */
+
+.message-section {
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.comic-card {
+    background: #f1f5ff;
+    padding: 28px 20px;
+    border: 3px solid var(--blue);
+    border-radius: 18px;
+    box-shadow: 7px 7px 0 var(--red);
+    position: relative;
+}
+
+.comic-card::before {
+    content: "POW!";
+    position: absolute;
+    top: -20px;
+    right: -8px;
+    background: var(--yellow);
+    color: var(--red);
+    font-family: 'Bangers', cursive;
+    font-size: 1.6rem;
+    padding: 5px 13px;
+    transform: rotate(9deg);
+    border: 2px solid var(--dark);
+}
+
+.message-text {
+    font-size: 1rem;
+    line-height: 1.9;
+    font-weight: 700;
+}
+
+.gallery {
+    margin-top: 35px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border: 5px solid white;
+    outline: 2px solid #d6e2f5;
+    box-shadow: 4px 5px 0 rgba(18,59,131,0.15);
+    border-radius: 12px;
+    background: #dbe8ff;
+}
+
+.gallery img:first-child {
+    grid-column: span 2;
+    height: 270px;
+}
+
+.photo-note {
+    margin-top: 20px;
+    color: var(--red);
+    font-weight: 900;
+}
+
+/* =====================================================
+   5. CUENTA REGRESIVA
+===================================================== */
+
+.countdown-section {
+    background: var(--red);
+    color: white;
+    overflow: hidden;
+}
+
+.countdown-section .section-label {
+    color: var(--yellow);
+}
+
+.countdown-section .section-title {
+    color: white;
+    text-shadow: 3px 3px 0 var(--red-dark);
+}
+
+.countdown-section .section-description {
+    color: #ffe9ec;
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.time-box {
+    background: white;
+    color: var(--blue);
+    padding: 18px 3px;
+    border-radius: 12px;
+    border-bottom: 5px solid var(--yellow);
+}
+
+.time-box strong {
+    display: block;
+    font-family: 'Bangers', cursive;
+    font-size: clamp(1.8rem, 8vw, 3rem);
+}
+
+.time-box span {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+/* =====================================================
+   6. FICHA DE MISIÓN
+===================================================== */
+
+.details-section {
+    background: #edf3ff;
+    overflow: hidden;
+}
+
+.mission-card {
+    background: white;
+    border: 3px solid var(--blue);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 7px 7px 0 var(--red);
+    text-align: left;
+}
+
+.mission-header {
+    background: var(--blue);
+    color: white;
+    padding: 22px 15px;
+    text-align: center;
+}
+
+.mission-header p {
+    color: var(--yellow);
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.mission-header h3 {
+    font-size: 2.4rem;
+    margin-top: 5px;
+}
+
+.mission-body {
+    padding: 25px 20px;
+}
+
+.mission-name {
+    font-family: 'Bangers', cursive;
+    color: var(--red);
+    font-size: clamp(2.7rem, 12vw, 4rem);
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.age-sticker {
+    display: table;
+    margin: 0 auto 20px;
+    background: var(--yellow);
+    color: var(--dark);
+    padding: 10px 24px;
+    border: 2px solid var(--dark);
+    font-weight: 900;
+    transform: rotate(-2deg);
+}
+
+.mission-data {
+    border-top: 2px dashed #cbd8ed;
+    padding: 17px 5px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.mission-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8efff;
+    color: var(--blue);
+    border-radius: 10px;
+    font-size: 1.3rem;
+}
+
+.mission-data small {
+    display: block;
+    color: #8393b0;
+    font-weight: 900;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.mission-data strong {
+    color: var(--dark);
+    font-size: 1rem;
+}
+
+/* =====================================================
+   7. INVITACIÓN FINAL
+===================================================== */
+
+.welcome-section {
+    background: var(--blue);
+    color: white;
+    overflow: hidden;
+}
+
+.welcome-section .section-label {
+    color: var(--yellow);
+}
+
+.welcome-section .section-title {
+    color: white;
+    font-size: clamp(3.3rem, 14vw, 5rem);
+    text-shadow: 4px 4px 0 var(--red);
+}
+
+.welcome-message {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    font-weight: 800;
+    color: #e6efff;
+}
+
+.action-sticker {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 22px;
+    background: var(--yellow);
+    color: var(--dark);
+    font-family: 'Bangers', cursive;
+    font-size: 1.7rem;
+    transform: rotate(-3deg);
+    box-shadow: 5px 5px 0 var(--red);
+}
+
+/* =====================================================
+   8. CARITAS PINTADAS
+===================================================== */
+
+.activity-section {
+    background: white;
+}
+
+.activity-card {
+    background: #fff7dc;
+    border: 3px solid var(--red);
+    border-radius: 20px;
+    padding: 30px 20px;
+    box-shadow: 6px 6px 0 var(--blue);
+}
+
+.paint-symbol {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+}
+
+.activity-title {
+    color: var(--red);
+    font-size: 2.7rem;
+    margin-bottom: 12px;
+}
+
+.activity-card p {
+    line-height: 1.8;
+    font-weight: 700;
+}
+
+.paint-tag {
+    display: inline-block;
+    margin-top: 20px;
+    background: var(--blue);
+    color: white;
+    padding: 11px 20px;
+    border-radius: 7px;
+    font-weight: 900;
+}
+
+/* =====================================================
+   9. UBICACIÓN
+===================================================== */
+
+.location-section {
+    background: #edf3ff;
+}
+
+.map-card {
+    background: white;
+    padding: 12px;
+    border: 3px solid var(--blue);
+    border-radius: 18px;
+    box-shadow: 6px 6px 0 var(--red);
+}
+
+.map-card iframe {
+    width: 100%;
+    height: 310px;
+    border: 0;
+    border-radius: 10px;
+}
+
+.map-address {
+    padding: 18px 5px;
+    font-weight: 800;
+    line-height: 1.7;
+}
+
+.map-button {
+    display: block;
+    background: var(--red);
+    color: white;
+    text-decoration: none;
+    font-weight: 900;
+    padding: 15px;
+    border-radius: 9px;
+    margin-bottom: 5px;
+    box-shadow: 0 4px 0 var(--red-dark);
+}
+
+/* =====================================================
+   10. PIE DE PÁGINA
+===================================================== */
+
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+footer h3 {
+    color: var(--yellow);
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+footer p {
+    font-size: 0.85rem;
+    color: #c9d9f5;
+}
+
+/* =====================================================
+   11. ANIMACIONES
+===================================================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.web-line {
+    position: absolute;
+    width: 2px;
+    height: 100px;
+    top: 0;
+    background: rgba(255,255,255,0.4);
+    transform-origin: top;
+    animation: swing 4s ease-in-out infinite alternate;
+}
+
+@keyframes swing {
+    from { transform: rotate(-12deg); }
+    to { transform: rotate(12deg); }
+}
+
+/* =====================================================
+   12. RESPONSIVE PARA TABLET Y PC
+===================================================== */
+
+@media (min-width: 700px) {
+
+    section {
+        padding: 95px 30px;
+    }
+
+    .hero {
+        min-height: 800px;
+    }
+
+    .comic-card {
+        padding: 45px;
+    }
+
+    .gallery {
+        gap: 20px;
+    }
+
+    .gallery img {
+        height: 240px;
+    }
+
+    .gallery img:first-child {
+        height: 370px;
+    }
+
+    .mission-body {
+        padding: 35px;
+    }
+
+    .map-card iframe {
+        height: 410px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    section {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .countdown {
+        gap: 5px;
+    }
+
+    .time-box {
+        padding: 14px 2px;
+    }
+
+    .time-box span {
+        font-size: 0.57rem;
+    }
+
+    .gallery img {
+        height: 145px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     SECCIÓN 1: PORTADA
+===================================================== -->
+
+<section class="hero" id="inicio">
+
+    <div class="web-line" style="left:15%"></div>
+    <div class="web-line" style="right:20%; animation-delay:1s"></div>
+
+    <div class="hero-content">
+
+        <span class="hero-top">
+            ¡ATENCIÓN, TENEMOS UNA MISIÓN!
+        </span>
+
+        <div class="hero-symbol">🕸️</div>
+
+        <h1 class="hero-title">
+            ¡ESTÁS<br>INVITADO!
+        </h1>
+
+        <p class="hero-description">
+            Una gran aventura está por comenzar.
+            Un pequeño héroe está celebrando su cumpleaños
+            y necesita a sus mejores compañeros.
+        </p>
+
+        <a href="#mensaje" class="hero-button">
+            ACEPTAR MISIÓN ↓
+        </a>
+
+    </div>
+
+    <div class="city">
+        <div class="building"></div>
+        <div class="building"></div>
+        <div class="building"></div>
+        <div class="building"></div>
+        <div class="building"></div>
+        <div class="building"></div>
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SECCIÓN 2: MENSAJE Y FOTOS
+===================================================== -->
+
+<section class="message-section" id="mensaje">
+
+    <div class="web-decoration web-left"></div>
+
+    <div class="container reveal">
+
+        <p class="section-label">Una aventura muy especial</p>
+
+        <h2 class="section-title">
+            ¡Mi historia sigue creciendo!
+        </h2>
+
+        <div class="comic-card">
+
+            <p class="message-text" id="mensajePersonalizado">
+                Cada día descubro algo nuevo, aprendo,
+                juego y encuentro motivos para sonreír.
+
+                Este cumpleaños es una aventura muy especial
+                porque tengo la oportunidad de celebrar
+                rodeado de las personas que hacen mis días
+                más felices.
+
+                Quiero compartir contigo mis sonrisas,
+                mis ocurrencias y un recuerdo que guardaré
+                siempre en mi corazón.
+
+                ¡Me haría muy feliz que formaras parte
+                de este día!
+            </p>
+
+        </div>
+
+        <div class="gallery">
+
+            <img
+                id="foto1"
+                src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=900"
+                alt="Fotografía del cumpleañero"
+            >
+
+            <img
+                id="foto2"
+                src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600"
+                alt="Un recuerdo especial"
+            >
+
+            <img
+                id="foto3"
+                src="https://images.unsplash.com/photo-1472162072942-cd5147eb3902?w=600"
+                alt="Otro recuerdo especial"
+            >
+
+        </div>
+
+        <p class="photo-note">
+            ¡Cada pequeño héroe tiene una gran historia!
+        </p>
+
+    </div>
+
+    <div class="web-decoration web-right"></div>
+
+</section>
+
+
+<!-- =====================================================
+     SECCIÓN 3: CUENTA REGRESIVA
+===================================================== -->
+
+<section class="countdown-section">
+
+    <div class="container reveal">
+
+        <p class="section-label">La misión está por comenzar</p>
+
+        <h2 class="section-title">
+            ¡Cuenta regresiva!
+        </h2>
+
+        <p class="section-description">
+            Cada segundo nos acerca a una celebración increíble.
+        </p>
+
+        <div class="countdown">
+
+            <div class="time-box">
+                <strong id="days">00</strong>
+                <span>Días</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="hours">00</strong>
+                <span>Horas</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="minutes">00</strong>
+                <span>Minutos</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="seconds">00</strong>
+                <span>Segundos</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SECCIÓN 4: DATOS DEL CUMPLEAÑOS
+===================================================== -->
+
+<section class="details-section" id="detalles">
+
+    <div class="container reveal">
+
+        <p class="section-label">Información confidencial</p>
+
+        <h2 class="section-title">
+            Ficha de la misión
+        </h2>
+
+        <div class="mission-card">
+
+            <div class="mission-header">
+
+                <p>ARCHIVO ESPECIAL</p>
+
+                <h3>OPERACIÓN CUMPLEAÑOS</h3>
+
+            </div>
+
+            <div class="mission-body">
+
+                <h3 class="mission-name" id="nombreNino">
+                    Thiago
+                </h3>
+
+                <div class="age-sticker">
+                    ¡NIVEL <span id="edadNino">6</span> DESBLOQUEADO!
+                </div>
+
+                <div class="mission-data">
+
+                    <div class="mission-icon">📅</div>
+
+                    <div>
+                        <small>Fecha de la misión</small>
+                        <strong id="fechaEvento">20 de junio de 2027</strong>
+                    </div>
+
+                </div>
+
+                <div class="mission-data">
+
+                    <div class="mission-icon">⏰</div>
+
+                    <div>
+                        <small>Hora de encuentro</small>
+                        <strong id="horaEvento">3:00 p. m.</strong>
+                    </div>
+
+                </div>
+
+                <div class="mission-data">
+
+                    <div class="mission-icon">📍</div>
+
+                    <div>
+                        <small>Base de operaciones</small>
+                        <strong id="lugarEvento">Salón de fiestas</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SECCIÓN 5: TE ESPERAMOS
+===================================================== -->
+
+<section class="welcome-section">
+
+    <div class="web-decoration web-left"></div>
+
+    <div class="container reveal">
+
+        <p class="section-label">¡Necesitamos tu ayuda!</p>
+
+        <h2 class="section-title">
+            ¡TE ESPERAMOS!
+        </h2>
+
+        <p class="welcome-message">
+            Prepara tu mejor sonrisa, tus ganas de jugar
+            y toda tu energía.
+
+            Ven a pasar un momento divertido, lleno de
+            aventuras, sorpresas y muchas risas.
+
+            ¡Tu presencia hará que este día sea todavía
+            más especial!
+        </p>
+
+        <div class="action-sticker">
+            ¡HÉROES EN ACCIÓN!
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SECCIÓN 6: CARITAS PINTADAS
+===================================================== -->
+
+<section class="activity-section">
+
+    <div class="container reveal">
+
+        <p class="section-label">Una sorpresa preparada para ti</p>
+
+        <h2 class="section-title">
+            ¡Prepárate para la diversión!
+        </h2>
+
+        <div class="activity-card">
+
+            <div class="paint-symbol">🎨</div>
+
+            <h3 class="activity-title">
+                ¡Caritas pintadas!
+            </h3>
+
+            <p>
+                ¿Quieres convertirte en tu personaje favorito?
+                Ven a descubrir los colores, diseños y
+                sorpresas que tendremos preparados para ti.
+
+                ¡Deja volar tu imaginación y disfruta
+                de esta aventura!
+            </p>
+
+            <div class="paint-tag">
+                ¡DIVERSIÓN GARANTIZADA!
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SECCIÓN 7: GOOGLE MAPS
+===================================================== -->
+
+<section class="location-section" id="ubicacion">
+
+    <div class="container reveal">
+
+        <p class="section-label">Último dato de la misión</p>
+
+        <h2 class="section-title">
+            ¡Encuentra nuestra base!
+        </h2>
+
+        <p class="section-description" style="margin-bottom:25px">
+            Aquí te esperamos para comenzar la aventura.
+        </p>
+
+        <div class="map-card">
+
+            <iframe
+                id="mapa"
+                src=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Ubicación de la fiesta">
+            </iframe>
+
+            <p class="map-address" id="direccionTexto">
+                Dirección del evento
+            </p>
+
+            <a
+                id="botonMapa"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="map-button">
+                📍 ABRIR GOOGLE MAPS
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PIE DE PÁGINA
+===================================================== -->
+
+<footer>
+
+    <h3>¡MISIÓN CUMPLIDA!</h3>
+
+    <p>
+        Gracias por formar parte de esta aventura.
+    </p>
+
+    <p style="margin-top:12px">
+        Con mucho cariño, te esperamos.
+    </p>
+
+</footer>
+
+
+<script>
+
+/* =====================================================
+   1. DATOS PERSONALIZABLES
+   Cambia estos valores para cada cliente.
+===================================================== */
+
+const CONFIG = {
+
+    nombre: "Thiago",
+
+    edad: 6,
+
+    // Formato: AÑO-MES-DÍA THORA:MINUTOS:SEGUNDOS
+    fecha: "2027-06-20T15:00:00",
+
+    fechaVisible: "20 de junio de 2027",
+
+    hora: "3:00 p. m.",
+
+    lugar: "Salón de fiestas",
+
+    direccion: "Plaza de Armas de Lima, Perú",
+
+    mensaje:
+        "Cada día descubro algo nuevo, aprendo, juego y encuentro motivos para sonreír. Este cumpleaños es una aventura muy especial porque tengo la oportunidad de celebrar rodeado de las personas que hacen mis días más felices. Quiero compartir contigo mis sonrisas, mis ocurrencias y un recuerdo que guardaré siempre en mi corazón. ¡Me haría muy feliz que formaras parte de este día!",
+
+    // Coloca aquí las fotografías autorizadas del niño.
+    foto1:
+        "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=900",
+
+    foto2:
+        "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600",
+
+    foto3:
+        "https://images.unsplash.com/photo-1472162072942-cd5147eb3902?w=600"
+
+};
+
+
+/* =====================================================
+   2. CARGAR LOS DATOS EN LA INVITACIÓN
+===================================================== */
+
+document.getElementById("nombreNino").textContent =
+    CONFIG.nombre;
+
+document.getElementById("edadNino").textContent =
+    CONFIG.edad;
+
+document.getElementById("fechaEvento").textContent =
+    CONFIG.fechaVisible;
+
+document.getElementById("horaEvento").textContent =
+    CONFIG.hora;
+
+document.getElementById("lugarEvento").textContent =
+    CONFIG.lugar;
+
+document.getElementById("mensajePersonalizado").textContent =
+    CONFIG.mensaje;
+
+document.getElementById("foto1").src =
+    CONFIG.foto1;
+
+document.getElementById("foto2").src =
+    CONFIG.foto2;
+
+document.getElementById("foto3").src =
+    CONFIG.foto3;
+
+
+/* =====================================================
+   3. CONFIGURAR GOOGLE MAPS
+===================================================== */
+
+const direccionCodificada =
+    encodeURIComponent(CONFIG.direccion);
+
+document.getElementById("direccionTexto").textContent =
+    CONFIG.direccion;
+
+document.getElementById("mapa").src =
+    `https://www.google.com/maps?q=${direccionCodificada}&output=embed`;
+
+document.getElementById("botonMapa").href =
+    `https://www.google.com/maps/search/?api=1&query=${direccionCodificada}`;
+
+
+/* =====================================================
+   4. CUENTA REGRESIVA
+===================================================== */
+
+const fechaObjetivo = new Date(CONFIG.fecha).getTime();
+
+function actualizarCuenta() {
+
+    const ahora = new Date().getTime();
+
+    const diferencia = fechaObjetivo - ahora;
+
+    if (isNaN(fechaObjetivo)) {
+
+        document.querySelector(".countdown").innerHTML =
+            "Configura una fecha válida para el evento.";
+
+        return;
+    }
+
+    if (diferencia <= 0) {
+
+        document.querySelector(".countdown").innerHTML =
+            "<h3>¡LA MISIÓN COMIENZA HOY!</h3>";
+
+        return;
+    }
+
+    const dias = Math.floor(
+        diferencia / (1000 * 60 * 60 * 24)
+    );
+
+    const horas = Math.floor(
+        (diferencia / (1000 * 60 * 60)) % 24
+    );
+
+    const minutos = Math.floor(
+        (diferencia / (1000 * 60)) % 60
+    );
+
+    const segundos = Math.floor(
+        (diferencia / 1000) % 60
+    );
+
+    document.getElementById("days").textContent =
+        String(dias).padStart(2, "0");
+
+    document.getElementById("hours").textContent =
+        String(horas).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutos).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(segundos).padStart(2, "0");
+
+}
+
+actualizarCuenta();
+
+setInterval(actualizarCuenta, 1000);
+
+
+/* =====================================================
+   5. ANIMACIONES AL DESPLAZARSE
+===================================================== */
+
+const elementos =
+    document.querySelectorAll(".reveal");
+
+const observador = new IntersectionObserver(
+
+    (entradas) => {
+
+        entradas.forEach((entrada) => {
+
+            if (entrada.isIntersecting) {
+
+                entrada.target.classList.add("visible");
+
+                observador.unobserve(entrada.target);
+
+            }
+
+        });
+
+    },
+
+    {
+        threshold: 0.12
+    }
+
+);
+
+elementos.forEach((elemento) => {
+
+    observador.observe(elemento);
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1400 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+
+<title>Un cuento mágico comienza</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =====================================================
+   1. CONFIGURACIÓN GENERAL
+===================================================== */
+
+:root {
+    --pink: #e9a8bf;
+    --pink-dark: #bd718f;
+    --pink-light: #fff0f5;
+    --pink-soft: #fbe0e9;
+    --cream: #fffaf6;
+    --gold: #c6a15b;
+    --gold-light: #ead7a6;
+    --text: #80616e;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+}
+
+section {
+    width: 100%;
+    position: relative;
+    padding: 75px 21px;
+}
+
+.container {
+    max-width: 650px;
+    width: 100%;
+    margin: auto;
+}
+
+.script {
+    font-family: 'Great Vibes', cursive;
+}
+
+.eyebrow {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 800;
+    color: var(--pink-dark);
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-size: clamp(2rem, 9vw, 3.3rem);
+    color: #a86c84;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.section-description {
+    font-size: 0.98rem;
+    line-height: 1.9;
+}
+
+/* =====================================================
+   2. DETALLES DECORATIVOS
+===================================================== */
+
+.sparkle {
+    position: absolute;
+    color: var(--gold);
+    opacity: 0.65;
+    pointer-events: none;
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+.sparkle.one {
+    top: 15%;
+    left: 9%;
+    font-size: 24px;
+}
+
+.sparkle.two {
+    top: 30%;
+    right: 10%;
+    font-size: 18px;
+    animation-delay: 1s;
+}
+
+.sparkle.three {
+    bottom: 15%;
+    left: 15%;
+    font-size: 20px;
+    animation-delay: 1.7s;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+.flower {
+    position: absolute;
+    color: #e4a2b9;
+    opacity: 0.28;
+    font-size: 45px;
+    pointer-events: none;
+}
+
+.flower.left {
+    left: -12px;
+    top: 20px;
+    transform: rotate(-25deg);
+}
+
+.flower.right {
+    right: -12px;
+    bottom: 20px;
+    transform: rotate(25deg);
+}
+
+/* =====================================================
+   3. PORTADA: UN CUENTO MÁGICO
+===================================================== */
+
+.hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 65px 22px;
+
+    background:
+        radial-gradient(ellipse at center, rgba(255,255,255,0.9), transparent 65%),
+        linear-gradient(145deg, #fff3f7, #f7dbe6 55%, #fcecf1);
+}
+
+.hero-frame {
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(198,161,91,0.55);
+    border-radius: 190px 190px 20px 20px;
+    pointer-events: none;
+}
+
+.hero-frame::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(198,161,91,0.3);
+    border-radius: 185px 185px 15px 15px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 520px;
+}
+
+.crown {
+    display: inline-flex;
+    width: 94px;
+    height: 94px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.8);
+    border: 1px solid var(--gold-light);
+    font-size: 3rem;
+    box-shadow: 0 8px 30px rgba(189,113,143,0.12);
+    animation: crownFloat 4s ease-in-out infinite;
+}
+
+@keyframes crownFloat {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-9px) rotate(3deg); }
+}
+
+.hero-pretitle {
+    margin-top: 30px;
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    color: var(--pink-dark);
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+.hero-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(4rem, 19vw, 7rem);
+    color: #b76d8b;
+    line-height: 1.05;
+    margin: 14px 0;
+}
+
+.hero-subtitle {
+    color: #98717f;
+    font-size: 1rem;
+    line-height: 1.8;
+    max-width: 340px;
+    margin: auto;
+}
+
+.hero-divider {
+    width: 115px;
+    height: 1px;
+    background: var(--gold);
+    margin: 28px auto;
+    position: relative;
+}
+
+.hero-divider::after {
+    content: "✧";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--gold);
+    background: #fff3f7;
+    padding: 0 12px;
+    font-size: 18px;
+}
+
+.hero-button {
+    display: inline-block;
+    text-decoration: none;
+    background: #c77f9b;
+    color: white;
+    padding: 14px 27px;
+    border-radius: 40px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    box-shadow: 0 7px 20px rgba(183,109,139,0.2);
+    transition: transform 0.3s;
+}
+
+.hero-button:active {
+    transform: scale(0.96);
+}
+
+.hero-date {
+    margin-top: 24px;
+    color: #b28b97;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+
+/* =====================================================
+   4. CARTA PERSONAL
+===================================================== */
+
+.letter-section {
+    background: #fffaf6;
+    text-align: center;
+}
+
+.letter {
+    background: #ffffff;
+    border: 1px solid #efd5df;
+    padding: 35px 23px;
+    position: relative;
+    box-shadow: 0 12px 35px rgba(181,126,148,0.10);
+}
+
+.letter::before,
+.letter::after {
+    content: "❀";
+    position: absolute;
+    color: #d99ab1;
+    font-size: 24px;
+}
+
+.letter::before {
+    top: 10px;
+    left: 12px;
+}
+
+.letter::after {
+    bottom: 10px;
+    right: 12px;
+}
+
+.letter-heading {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    color: #b76d8b;
+    margin-bottom: 18px;
+}
+
+.letter p {
+    font-size: 0.98rem;
+    line-height: 2;
+    color: #80616e;
+}
+
+.letter-signature {
+    margin-top: 25px;
+    font-family: 'Great Vibes', cursive;
+    color: #bd7893;
+    font-size: 2.4rem;
+}
+
+/* =====================================================
+   5. GALERÍA ASIMÉTRICA
+===================================================== */
+
+.gallery-section {
+    background: #fbeaf0;
+    overflow: hidden;
+}
+
+.gallery-intro {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.gallery-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-rows: 180px 180px;
+    gap: 13px;
+    align-items: stretch;
+}
+
+.gallery-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 85px 85px 15px 15px;
+    border: 5px solid white;
+    box-shadow: 0 8px 25px rgba(165,103,128,0.12);
+    background: #f4dce5;
+}
+
+.gallery-photo:first-child {
+    grid-row: span 2;
+    border-radius: 100px 100px 15px 15px;
+}
+
+.gallery-photo:last-child {
+    border-radius: 15px 75px 15px 15px;
+}
+
+.gallery-caption {
+    text-align: center;
+    margin-top: 22px;
+    color: #b87992;
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+}
+
+/* =====================================================
+   6. CUENTA REGRESIVA
+===================================================== */
+
+.countdown-section {
+    background: #fffaf6;
+    text-align: center;
+}
+
+.countdown-flower {
+    font-size: 2.2rem;
+    color: var(--gold);
+    margin-bottom: 14px;
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    margin-top: 30px;
+}
+
+.time-box {
+    padding: 18px 3px;
+    background: #fff0f5;
+    border: 1px solid #efd0dc;
+    border-radius: 45px 45px 15px 15px;
+}
+
+.time-box strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    color: #b76d8b;
+    font-size: clamp(1.6rem, 7vw, 2.4rem);
+}
+
+.time-box span {
+    color: #a78391;
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+/* =====================================================
+   7. DATOS: TARJETA TIPO CALENDARIO
+===================================================== */
+
+.details-section {
+    background: #f7e2ea;
+    overflow: hidden;
+}
+
+.details-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.event-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(177,111,139,0.12);
+}
+
+.event-card-top {
+    padding: 28px 20px;
+    background: #c9829e;
+    color: white;
+    text-align: center;
+}
+
+.event-card-top p {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.event-card-top h3 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5rem;
+    margin-top: 8px;
+}
+
+.event-card-body {
+    padding: 27px 22px;
+}
+
+.event-age {
+    font-family: 'Great Vibes', cursive;
+    color: #bd7893;
+    font-size: 2.7rem;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.event-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 5px;
+    border-top: 1px solid #f3e3e9;
+    text-align: left;
+}
+
+.event-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #fff0f5;
+    color: #b76d8b;
+    font-size: 1.2rem;
+}
+
+.event-row small {
+    display: block;
+    color: #b18d9b;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.event-row strong {
+    color: #80616e;
+    font-size: 0.98rem;
+}
+
+/* =====================================================
+   8. MENSAJE DE BIENVENIDA AL REINO
+===================================================== */
+
+.kingdom-section {
+    text-align: center;
+    background:
+        radial-gradient(circle at 50% 10%, #fff 0, transparent 45%),
+        linear-gradient(160deg, #f9dfe9, #fff3f7);
+}
+
+.kingdom-card {
+    padding: 42px 22px;
+    border: 1px solid var(--gold-light);
+    border-radius: 150px 150px 22px 22px;
+    background: rgba(255,255,255,0.65);
+}
+
+.kingdom-crown {
+    font-size: 3rem;
+    margin-bottom: 16px;
+}
+
+.kingdom-title {
+    font-family: 'Great Vibes', cursive;
+    color: #b76d8b;
+    font-size: clamp(3.5rem, 15vw, 5rem);
+    line-height: 1.1;
+}
+
+.kingdom-text {
+    margin-top: 20px;
+    line-height: 1.9;
+    font-size: 1rem;
+}
+
+.kingdom-sign {
+    margin-top: 23px;
+    font-family: 'Great Vibes', cursive;
+    color: #c08c5e;
+    font-size: 2rem;
+}
+
+/* =====================================================
+   9. ACTIVIDAD ESPECIAL
+===================================================== */
+
+.activity-section {
+    background: #fffaf6;
+    text-align: center;
+}
+
+.activity-card {
+    padding: 32px 22px;
+    background: #fff0f5;
+    border-radius: 18px;
+    border: 1px solid #f0d0dc;
+}
+
+.activity-art {
+    font-size: 3rem;
+    margin-bottom: 14px;
+}
+
+.activity-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.2rem;
+    color: #b76d8b;
+    margin-bottom: 12px;
+}
+
+.activity-card p {
+    line-height: 1.9;
+    font-size: 0.98rem;
+}
+
+.activity-label {
+    display: inline-block;
+    margin-top: 20px;
+    background: #c9829e;
+    color: white;
+    padding: 11px 21px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+/* =====================================================
+   10. GOOGLE MAPS
+===================================================== */
+
+.location-section {
+    background: #f7e2ea;
+    text-align: center;
+}
+
+.location-card {
+    background: white;
+    padding: 13px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(177,111,139,0.13);
+}
+
+.location-card iframe {
+    display: block;
+    width: 100%;
+    height: 300px;
+    border: 0;
+    border-radius: 12px;
+}
+
+.location-address {
+    padding: 18px 8px;
+    font-weight: 800;
+    line-height: 1.7;
+}
+
+.location-button {
+    display: block;
+    text-decoration: none;
+    color: white;
+    background: #bd7893;
+    border-radius: 35px;
+    padding: 15px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+/* =====================================================
+   11. CIERRE
+===================================================== */
+
+footer {
+    padding: 38px 20px;
+    text-align: center;
+    background: #bd7893;
+    color: white;
+}
+
+footer .script {
+    font-size: 2.8rem;
+}
+
+footer p {
+    margin-top: 8px;
+    font-size: 0.85rem;
+}
+
+/* =====================================================
+   12. ANIMACIONES DE APARICIÓN
+===================================================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =====================================================
+   13. RESPONSIVE
+===================================================== */
+
+@media (min-width: 700px) {
+
+    section {
+        padding: 95px 30px;
+    }
+
+    .hero {
+        min-height: 850px;
+    }
+
+    .letter {
+        padding: 48px;
+    }
+
+    .gallery-layout {
+        grid-template-rows: 260px 260px;
+        gap: 20px;
+    }
+
+    .event-card-body {
+        padding: 35px;
+    }
+
+    .location-card iframe {
+        height: 400px;
+    }
+
+    .kingdom-card {
+        padding: 60px 45px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    section {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .countdown {
+        gap: 5px;
+    }
+
+    .time-box {
+        padding: 15px 2px;
+    }
+
+    .time-box span {
+        font-size: 0.58rem;
+    }
+
+    .gallery-layout {
+        grid-template-rows: 150px 150px;
+        gap: 9px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     1. PORTADA
+===================================================== -->
+
+<section class="hero" id="inicio">
+
+    <div class="hero-frame"></div>
+
+    <span class="sparkle one">✧</span>
+    <span class="sparkle two">✦</span>
+    <span class="sparkle three">✧</span>
+
+    <div class="hero-content">
+
+        <div class="crown">♕</div>
+
+        <p class="hero-pretitle">
+            Una invitación muy especial
+        </p>
+
+        <h1 class="hero-title">
+            Un cuento<br>mágico comienza
+        </h1>
+
+        <p class="hero-subtitle">
+            En un reino lleno de sueños y alegría,
+            una pequeña princesa está por celebrar
+            un día maravilloso.
+        </p>
+
+        <div class="hero-divider"></div>
+
+        <a href="#carta" class="hero-button">
+            DESCUBRIR MI INVITACIÓN
+        </a>
+
+        <p class="hero-date" id="fechaPortada">
+            UNA CELEBRACIÓN LLENA DE AMOR
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     2. CARTA EMOTIVA
+===================================================== -->
+
+<section class="letter-section" id="carta">
+
+    <span class="flower left">❀</span>
+    <span class="flower right">✿</span>
+
+    <div class="container reveal">
+
+        <p class="eyebrow">Con todo mi cariño</p>
+
+        <h2 class="section-title">
+            Una pequeña carta
+        </h2>
+
+        <div class="letter">
+
+            <h3 class="letter-heading">
+                Querida familia y amigos...
+            </h3>
+
+            <p id="mensajePersonalizado">
+                El tiempo pasa entre juegos, sonrisas y
+                momentos que llenan mi corazón de felicidad.
+
+                Cada día descubro algo nuevo y mi mundo
+                se llena de pequeñas aventuras.
+
+                Hoy quiero celebrar un año más de vida
+                rodeada de las personas que más quiero.
+
+                Por eso, deseo que estés conmigo en este
+                día tan especial. Tu compañía hará que
+                este recuerdo sea todavía más bonito.
+
+                ¡Te espero con muchísima ilusión!
+            </p>
+
+            <div class="letter-signature">
+                Con mucho amor ♡
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     3. GALERÍA FOTOGRÁFICA ASIMÉTRICA
+===================================================== -->
+
+<section class="gallery-section">
+
+    <div class="container reveal">
+
+        <div class="gallery-intro">
+
+            <p class="eyebrow">Mis recuerdos más bonitos</p>
+
+            <h2 class="section-title">
+                Mi pequeño mundo
+            </h2>
+
+            <p class="section-description">
+                Sonrisas, aventuras y momentos que quiero
+                compartir contigo.
+            </p>
+
+        </div>
+
+        <div class="gallery-layout">
+
+            <img
+                id="foto1"
+                class="gallery-photo"
+                src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=900"
+                alt="Fotografía principal de la niña"
+            >
+
+            <img
+                id="foto2"
+                class="gallery-photo"
+                src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=600"
+                alt="Recuerdo de la niña"
+            >
+
+            <img
+                id="foto3"
+                class="gallery-photo"
+                src="https://images.unsplash.com/photo-1472162072942-cd5147eb3902?w=600"
+                alt="Otro recuerdo especial"
+            >
+
+        </div>
+
+        <p class="gallery-caption">
+            Cada recuerdo es un tesoro.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     4. CUENTA REGRESIVA
+===================================================== -->
+
+<section class="countdown-section">
+
+    <div class="container reveal">
+
+        <div class="countdown-flower">✧ ❀ ✧</div>
+
+        <p class="eyebrow">El gran día se acerca</p>
+
+        <h2 class="section-title">
+            ¡Ya casi llega!
+        </h2>
+
+        <p class="section-description">
+            Cuenta conmigo cada segundo hasta nuestra
+            celebración especial.
+        </p>
+
+        <div class="countdown">
+
+            <div class="time-box">
+                <strong id="days">00</strong>
+                <span>Días</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="hours">00</strong>
+                <span>Horas</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="minutes">00</strong>
+                <span>Minutos</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="seconds">00</strong>
+                <span>Segundos</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     5. DATOS DEL EVENTO
+===================================================== -->
+
+<section class="details-section" id="detalles">
+
+    <div class="container reveal">
+
+        <div class="details-header">
+
+            <p class="eyebrow">Reserva este día</p>
+
+            <h2 class="section-title">
+                El día de mi cuento
+            </h2>
+
+        </div>
+
+        <div class="event-card">
+
+            <div class="event-card-top">
+
+                <p>Estás cordialmente invitado a</p>
+
+                <h3>Mi cumpleaños</h3>
+
+            </div>
+
+            <div class="event-card-body">
+
+                <h3 class="event-age">
+                    ¡Mis <span id="edadNina">5</span> añitos!
+                </h3>
+
+                <div class="event-row">
+
+                    <div class="event-icon">♡</div>
+
+                    <div>
+                        <small>La princesa</small>
+                        <strong id="nombreNina">Valentina</strong>
+                    </div>
+
+                </div>
+
+                <div class="event-row">
+
+                    <div class="event-icon">✧</div>
+
+                    <div>
+                        <small>Fecha de celebración</small>
+                        <strong id="fechaEvento">20 de junio de 2027</strong>
+                    </div>
+
+                </div>
+
+                <div class="event-row">
+
+                    <div class="event-icon">◷</div>
+
+                    <div>
+                        <small>Hora de encuentro</small>
+                        <strong id="horaEvento">3:00 p. m.</strong>
+                    </div>
+
+                </div>
+
+                <div class="event-row">
+
+                    <div class="event-icon">⌖</div>
+
+                    <div>
+                        <small>El lugar mágico</small>
+                        <strong id="lugarEvento">Salón de fiestas</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     6. BIENVENIDA AL REINO
+===================================================== -->
+
+<section class="kingdom-section">
+
+    <span class="sparkle one">✧</span>
+    <span class="sparkle two">✦</span>
+
+    <div class="container reveal">
+
+        <div class="kingdom-card">
+
+            <div class="kingdom-crown">♕</div>
+
+            <p class="eyebrow">Una celebración para recordar</p>
+
+            <h2 class="kingdom-title">
+                ¡Te esperamos!
+            </h2>
+
+            <p class="kingdom-text">
+                Ven a compartir una tarde llena de alegría,
+                juegos, sonrisas y momentos inolvidables.
+
+                Me encantaría que formaras parte de este
+                pequeño mundo de fantasía.
+
+                Tu presencia será el regalo más bonito.
+            </p>
+
+            <div class="kingdom-sign">
+                Con mucho cariño ♡
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     7. ACTIVIDAD ESPECIAL
+===================================================== -->
+
+<section class="activity-section">
+
+    <div class="container reveal">
+
+        <p class="eyebrow">Una sorpresa preparada para ti</p>
+
+        <h2 class="section-title">
+            ¡También habrá diversión!
+        </h2>
+
+        <div class="activity-card">
+
+            <div class="activity-art">🎨</div>
+
+            <h3 class="activity-title">
+                ¡Caritas pintadas!
+            </h3>
+
+            <p>
+                Prepara tu imaginación y elige tu diseño
+                favorito. Tendremos colores, creatividad
+                y mucha diversión para todos los pequeños.
+
+                ¡Ven a disfrutar de esta tarde mágica!
+            </p>
+
+            <div class="activity-label">
+                UNA TARDE LLENA DE COLOR
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     8. UBICACIÓN
+===================================================== -->
+
+<section class="location-section" id="ubicacion">
+
+    <div class="container reveal">
+
+        <p class="eyebrow">Te esperamos en nuestro reino</p>
+
+        <h2 class="section-title">
+            ¿Cómo llegar?
+        </h2>
+
+        <p class="section-description" style="margin-bottom:25px">
+            Aquí encontrarás el lugar de nuestra celebración.
+        </p>
+
+        <div class="location-card">
+
+            <iframe
+                id="mapa"
+                src=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Ubicación del cumpleaños">
+            </iframe>
+
+            <p class="location-address" id="direccionTexto">
+                Dirección del evento
+            </p>
+
+            <a
+                href="#"
+                id="botonMapa"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="location-button">
+                VER UBICACIÓN EN GOOGLE MAPS
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     9. PIE DE PÁGINA
+===================================================== -->
+
+<footer>
+
+    <div class="script">
+        Y vivieron un día maravilloso...
+    </div>
+
+    <p>
+        Gracias por acompañarme en este cuento tan especial.
+    </p>
+
+    <p style="margin-top:12px">
+        Con amor, te espero. ♡
+    </p>
+
+</footer>
+
+
+<script>
+
+/* =====================================================
+   1. DATOS PERSONALIZABLES
+   Cambia estos datos para cada nueva invitación.
+===================================================== */
+
+const CONFIG = {
+
+    nombre: "Valentina",
+
+    edad: 5,
+
+    // Formato: AÑO-MES-DÍA THORA:MINUTOS:SEGUNDOS
+    fecha: "2027-06-20T15:00:00",
+
+    fechaVisible: "20 de junio de 2027",
+
+    hora: "3:00 p. m.",
+
+    lugar: "Salón de fiestas",
+
+    direccion: "Plaza de Armas de Lima, Perú",
+
+    mensaje:
+        "El tiempo pasa entre juegos, sonrisas y momentos que llenan mi corazón de felicidad. Cada día descubro algo nuevo y mi mundo se llena de pequeñas aventuras. Hoy quiero celebrar un año más de vida rodeada de las personas que más quiero. Por eso, deseo que estés conmigo en este día tan especial. Tu compañía hará que este recuerdo sea todavía más bonito. ¡Te espero con muchísima ilusión!",
+
+    // Reemplaza por fotografías autorizadas.
+    foto1:
+        "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=900",
+
+    foto2:
+        "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=600",
+
+    foto3:
+        "https://images.unsplash.com/photo-1472162072942-cd5147eb3902?w=600"
+
+};
+
+
+/* =====================================================
+   2. CARGAR DATOS PERSONALIZADOS
+===================================================== */
+
+document.getElementById("nombreNina").textContent =
+    CONFIG.nombre;
+
+document.getElementById("edadNina").textContent =
+    CONFIG.edad;
+
+document.getElementById("fechaEvento").textContent =
+    CONFIG.fechaVisible;
+
+document.getElementById("horaEvento").textContent =
+    CONFIG.hora;
+
+document.getElementById("lugarEvento").textContent =
+    CONFIG.lugar;
+
+document.getElementById("fechaPortada").textContent =
+    CONFIG.fechaVisible;
+
+document.getElementById("mensajePersonalizado").textContent =
+    CONFIG.mensaje;
+
+document.getElementById("foto1").src =
+    CONFIG.foto1;
+
+document.getElementById("foto2").src =
+    CONFIG.foto2;
+
+document.getElementById("foto3").src =
+    CONFIG.foto3;
+
+
+/* =====================================================
+   3. GOOGLE MAPS
+===================================================== */
+
+const direccionCodificada =
+    encodeURIComponent(CONFIG.direccion);
+
+document.getElementById("direccionTexto").textContent =
+    CONFIG.direccion;
+
+document.getElementById("mapa").src =
+    `https://www.google.com/maps?q=${direccionCodificada}&output=embed`;
+
+document.getElementById("botonMapa").href =
+    `https://www.google.com/maps/search/?api=1&query=${direccionCodificada}`;
+
+
+/* =====================================================
+   4. CUENTA REGRESIVA
+===================================================== */
+
+const fechaObjetivo = new Date(CONFIG.fecha).getTime();
+
+function actualizarCuenta() {
+
+    const ahora = new Date().getTime();
+
+    const diferencia = fechaObjetivo - ahora;
+
+    if (isNaN(fechaObjetivo)) {
+
+        document.querySelector(".countdown").innerHTML =
+            "Configura una fecha válida para la celebración.";
+
+        return;
+    }
+
+    if (diferencia <= 0) {
+
+        document.querySelector(".countdown").innerHTML =
+            "<h3>¡Hoy comienza nuestro cuento!</h3>";
+
+        return;
+    }
+
+    const dias = Math.floor(
+        diferencia / (1000 * 60 * 60 * 24)
+    );
+
+    const horas = Math.floor(
+        (diferencia / (1000 * 60 * 60)) % 24
+    );
+
+    const minutos = Math.floor(
+        (diferencia / (1000 * 60)) % 60
+    );
+
+    const segundos = Math.floor(
+        (diferencia / 1000) % 60
+    );
+
+    document.getElementById("days").textContent =
+        String(dias).padStart(2, "0");
+
+    document.getElementById("hours").textContent =
+        String(horas).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutos).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(segundos).padStart(2, "0");
+
+}
+
+actualizarCuenta();
+
+setInterval(actualizarCuenta, 1000);
+
+
+/* =====================================================
+   5. APARICIÓN SUAVE DE SECCIONES
+===================================================== */
+
+const elementos =
+    document.querySelectorAll(".reveal");
+
+const observador = new IntersectionObserver(
+
+    (entradas) => {
+
+        entradas.forEach((entrada) => {
+
+            if (entrada.isIntersecting) {
+
+                entrada.target.classList.add("visible");
+
+                observador.unobserve(entrada.target);
+
+            }
+
+        });
+
+    },
+
+    {
+        threshold: 0.12
+    }
+
+);
+
+elementos.forEach((elemento) => {
+
+    observador.observe(elemento);
+
+});
+
+</script>
+
+</body>
+</html>

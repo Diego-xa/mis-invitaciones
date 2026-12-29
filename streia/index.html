@@ -1,21 +1,25 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Streia | Club de Fans</title>
+    <title>Streeia | Club de Fans</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
     <header class="topbar">
-        <a href="#" class="logo">STREIA<span>♡</span></a>
+        <a href="#" class="logo">STREEIA<span>♡</span></a>
 
         <nav>
             <a href="#club">Club de Fans</a>
             <a href="#agradecimientos">Agradecimientos</a>
+            
         </nav>
+
+        <button class="login-icon" id="abrirLogin" title="Acceso de moderadores">
+            ♙
+        </button>
     </header>
 
     <main>
@@ -35,7 +39,6 @@
             </div>
 
             <div class="hero-character">
-                <!-- CAMBIA streia.png POR EL NOMBRE REAL DE TU FOTO -->
                 <img src="img/foto .jpg" alt="Foto de perfil de Streia">
             </div>
         </section>
@@ -67,8 +70,151 @@
     </main>
 
     <footer>
-        <p>Hecho con mucho amor para la comunidad de Streia ♡</p>
+        <p>Hecho con mucho amor para la comunidad de Streeia ♡</p>
     </footer>
+
+    <!-- VENTANA DE LOGIN -->
+    <div class="modal-overlay" id="modalLogin">
+        <div class="modal login-modal">
+            <button class="cerrar-modal" id="cerrarLogin">×</button>
+
+            <div class="modal-icon">♡</div>
+            <h2>Acceso de moderadores</h2>
+            <p>Ingresa tus credenciales para continuar.</p>
+
+            <form id="formLogin">
+                <label for="usuarioLogin">Usuario</label>
+                <input id="usuarioLogin" type="text" required placeholder="Tu usuario">
+
+                <label for="claveLogin">Contraseña</label>
+                <input id="claveLogin" type="password" required placeholder="Tu contraseña">
+
+                <p class="error-message" id="errorLogin"></p>
+
+                <button type="submit" class="primary-button">Ingresar ♡</button>
+            </form>
+
+            <small>Panel de acceso privado de Streia</small>
+        </div>
+    </div>
+
+    <!-- PANEL DE ADMINISTRACIÓN -->
+    <div class="admin-overlay" id="panelAdmin">
+        <div class="admin-panel">
+
+            <div class="admin-header">
+                <div>
+                    <span class="section-label">STREEIA</span>
+                    <h2>Panel de moderadores</h2>
+                </div>
+
+                <button class="cerrar-modal" id="cerrarAdmin">×</button>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="miembros">Miembros</button>
+                <button class="admin-tab" data-tab="apoyos">Registrar apoyo</button>
+                <button class="admin-tab" data-tab="agradecimientosAdmin">Agradecimientos</button>
+            </div>
+
+            <!-- ADMINISTRAR MIEMBROS -->
+            <section class="admin-content active" id="tab-miembros">
+                <h3>Agregar o editar miembro</h3>
+
+                <form id="formMiembro">
+                    <label for="seleccionarMiembro">Miembro existente</label>
+                    <select id="seleccionarMiembro">
+                        <option value="">Crear un nuevo miembro</option>
+                    </select>
+
+                    <label for="nombreMiembro">Nombre visible</label>
+                    <input id="nombreMiembro" type="text" required placeholder="Nombre del miembro">
+
+                    <label for="tiktokMiembro">Usuario de TikTok</label>
+                    <input id="tiktokMiembro" type="text" placeholder="@usuario">
+
+                    <label for="seccionMiembro">Sección</label>
+                    <select id="seccionMiembro">
+                        <option value="comunidad">Nuestra comunidad</option>
+                        <option value="seguidores">Nuestros seguidores</option>
+                        <option value="amigos">Nuestros amigos</option>
+                    </select>
+
+                    <label for="mensajeMiembro">Mensaje personalizado</label>
+                    <textarea id="mensajeMiembro" rows="3" placeholder="Escribe un agradecimiento..."></textarea>
+
+                    <label for="fotoMiembro">Fotografía de perfil</label>
+                    <input id="fotoMiembro" type="file" accept="image/*">
+                    <small>Si no seleccionas una foto, se conservará la actual al editar.</small>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="primary-button" id="guardarMiembro">
+                            Guardar miembro
+                        </button>
+                        <button type="button" class="secondary-button" id="nuevoMiembro">
+                            Limpiar formulario
+                        </button>
+                        <button type="button" class="delete-button" id="eliminarMiembro">
+                            Eliminar miembro
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- REGISTRAR APOYOS -->
+            <section class="admin-content" id="tab-apoyos">
+                <h3>Registrar un nuevo apoyo</h3>
+                <p class="admin-description">
+                    Cada sol registrado equivale a 5 XP.
+                </p>
+
+                <form id="formApoyo">
+                    <label for="miembroApoyo">Selecciona al miembro</label>
+                    <select id="miembroApoyo" required></select>
+
+                    <label for="montoApoyo">Cantidad recibida (S/)</label>
+                    <input id="montoApoyo" type="number" min="0.01" step="0.01" required placeholder="Ejemplo: 10">
+
+                    <div class="conversion-preview" id="vistaConversion">
+                        0 XP adicionales
+                    </div>
+
+                    <button type="submit" class="primary-button">
+                        Registrar apoyo ♡
+                    </button>
+                </form>
+            </section>
+
+            <!-- AGRADECIMIENTOS -->
+            <section class="admin-content" id="tab-agradecimientosAdmin">
+                <h3>Editar agradecimientos</h3>
+
+                <form id="formAgradecimiento">
+                    <label for="categoriaAgradecimiento">Selecciona una sección</label>
+                    <select id="categoriaAgradecimiento">
+                        <option value="comunidad">Nuestra comunidad</option>
+                        <option value="seguidores">Nuestros seguidores</option>
+                        <option value="amigos">Nuestros amigos</option>
+                    </select>
+
+                    <label for="mensajeAgradecimiento">Mensaje</label>
+                    <textarea id="mensajeAgradecimiento" rows="4" required></textarea>
+
+                    <button type="submit" class="primary-button">
+                        Guardar mensaje
+                    </button>
+                </form>
+            </section>
+
+            <div class="admin-footer">
+                <button class="logout-button" id="cerrarSesion">Cerrar sesión</button>
+            </div>
+
+            <p class="admin-notice">
+                Esta versión guarda los cambios en este navegador. Todavía no sincroniza datos entre dispositivos.
+            </p>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>
