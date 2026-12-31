@@ -1,23 +1,21 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Catálogo de películas, estrenos y películas recientes.">
-    <meta name="theme-color" content="#151527">
+    <meta name="description" content="Catálogo de películas, estrenos y películas a pedido.">
     <title>Películas a pedido</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
+    <!-- ENCABEZADO -->
     <header class="hero">
         <div class="container hero-content">
             <div class="hero-text">
                 <span class="eyebrow">🎬 PELÍCULAS A PEDIDO</span>
                 <h1>Películas y<br><span>estrenos recientes</span></h1>
-                <p>Explora nuestro catálogo y encuentra tu próxima película.</p>
+                <p>Encuentra tus películas favoritas y consulta las versiones disponibles.</p>
                 <a href="#peliculas" class="hero-button">Ver películas</a>
             </div>
         </div>
@@ -25,10 +23,164 @@
 
     <main class="container">
 
+        <!-- INFORMACIÓN DESPLEGABLE -->
+        <section class="info-dropdowns">
+
+            <details class="info-dropdown">
+                <summary>
+                    <span>📦 ¿Cómo funciona?</span>
+                    <span class="dropdown-arrow">⌄</span>
+                </summary>
+
+                <div class="dropdown-content">
+
+                    <div class="process-grid">
+
+                        <div class="process-item">
+                            <span class="process-number">01</span>
+                            <h3>Elige tu película</h3>
+                            <p>Explora el catálogo y selecciona la película que deseas.</p>
+                        </div>
+
+                        <div class="process-item">
+                            <span class="process-number">02</span>
+                            <h3>Consulta por WhatsApp</h3>
+                            <p>Indica la calidad que te interesa y confirma su disponibilidad.</p>
+                        </div>
+
+                        <div class="process-item">
+                            <span class="process-number">03</span>
+                            <h3>Confirma tu pedido</h3>
+                            <p>Realiza el pago mediante Yape o Plin y envía tu comprobante.</p>
+                        </div>
+
+                        <div class="process-item">
+                            <span class="process-number">04</span>
+                            <h3>Recibe tu película</h3>
+                            <p>Comparte tu Gmail para coordinar la entrega mediante Google Drive.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="process-note">
+                        <strong>📌 Importante:</strong>
+                        Para coordinar la entrega, debes enviar tu comprobante de pago
+                        y tu dirección de Gmail por WhatsApp.
+                    </div>
+
+                    <!-- PREGUNTA SOBRE DURACIÓN -->
+                    <div class="faq-item">
+                        <h3>⏳ ¿Cuánto duran las películas a pedido?</h3>
+                        <p>
+                            Las películas solicitadas se mantienen disponibles durante
+                            aproximadamente <strong>30 días desde su entrega</strong>.
+                            Después de ese plazo, el archivo podrá eliminarse para
+                            liberar espacio de almacenamiento.
+                        </p>
+                        <p class="faq-recommendation">
+                            Te recomendamos descargar y guardar tu película antes
+                            de que finalice ese periodo.
+                        </p>
+                    </div>
+
+                </div>
+            </details>
+
+            <!-- PRECIOS -->
+            <details class="info-dropdown">
+                <summary>
+                    <span>💰 Precios</span>
+                    <span class="dropdown-arrow">⌄</span>
+                </summary>
+
+                <div class="dropdown-content">
+
+                    <p class="price-intro">
+                        El precio depende de la calidad disponible para cada película.
+                    </p>
+
+                    <div class="price-grid">
+
+                        <div class="price-card">
+                            <span class="price-quality">FULL HD</span>
+                            <strong>S/ 3.00</strong>
+                            <small>1080p · Por película</small>
+                        </div>
+
+                        <div class="price-card">
+                            <span class="price-quality">CAM</span>
+                            <strong>S/ 3.00</strong>
+                            <small>Calidad cine · Por película</small>
+                        </div>
+
+                        <div class="price-card">
+                            <span class="price-quality">ULTRA HD</span>
+                            <strong>S/ 5.00</strong>
+                            <small>4K · Por película</small>
+                        </div>
+
+                    </div>
+
+                    <div class="price-note">
+                        <strong>📌 Sobre los pedidos:</strong>
+                        Las películas del catálogo y las películas solicitadas tienen
+                        los mismos precios. No se cobra un adicional por pedir una
+                        película que no esté en el catálogo.
+                    </div>
+
+                    <div class="price-note duration-note">
+                        <strong>⏳ Tiempo de disponibilidad:</strong>
+                        Las películas a pedido se conservan aproximadamente
+                        30 días desde su entrega. Después podrán eliminarse.
+                        Recuerda descargarlas y guardarlas dentro de ese plazo.
+                    </div>
+
+                </div>
+            </details>
+
+
+<!-- TARJETA: PELÍCULAS A PEDIDO -->
+<section class="request-movie-card container">
+    <div class="request-movie-icon">
+        🎬
+    </div>
+
+    <div class="request-movie-content">
+        <span class="request-movie-label">PELÍCULAS A PEDIDO</span>
+
+        <h2>¿No encuentras tu película?</h2>
+
+        <p>
+            ¿Buscas una película que no aparece en nuestro catálogo?
+            ¡No hay problema! Puedes pedírmela y haré lo posible
+            por conseguirla para ti.
+        </p>
+
+        <small>
+            El precio es el mismo que el de las películas del catálogo,
+            según la calidad disponible.
+        </small>
+    </div>
+
+    <a
+        href="https://wa.me/51996347326?text=Hola%2C%20quisiera%20solicitar%20una%20pel%C3%ADcula."
+        class="request-movie-button"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        <span>💬</span>
+        Hacer mi pedido
+    </a>
+</section>
+
+
+        </section>
+
+        <!-- BUSCADOR -->
         <section class="search-section">
             <div>
                 <h2>🎬 Películas</h2>
-                <p>Busca una película o explora nuestras categorías.</p>
+                <p>Busca una película o explora las categorías.</p>
             </div>
 
             <div class="search-box">
@@ -38,40 +190,45 @@
                     id="searchInput"
                     placeholder="Buscar película..."
                     autocomplete="off"
-                    aria-label="Buscar películas"
-                >
+                    aria-label="Buscar película">
             </div>
         </section>
 
-        <section id="peliculas" class="catalog-section">
+        <!-- CATEGORÍAS -->
+        <nav
+            id="genreTabs"
+            class="category-tabs"
+            aria-label="Categorías de películas">
+        </nav>
 
-            <nav
-                id="genreTabs"
-                class="genre-tabs"
-                aria-label="Categorías de películas"
-            ></nav>
+        <!-- CATÁLOGO -->
+        <section id="peliculas" class="catalog-section">
 
             <div class="section-title">
                 <div>
-                    <span id="sectionLabel" class="section-label">AHORA DISPONIBLES</span>
-                    <h2 id="sectionHeading">Todas las películas</h2>
+                    <span class="section-label" id="sectionLabel">
+                        CATÁLOGO COMPLETO
+                    </span>
+                    <h2 id="sectionHeading">🎬 Todas las películas</h2>
                 </div>
 
-                <span id="movieCount" class="movie-count" aria-live="polite">
-                    0 películas
-                </span>
+                <span id="movieCount" class="movie-count">0 películas</span>
             </div>
 
             <div id="moviesGrid" class="movies-grid"></div>
 
             <div id="noResults" class="no-results hidden">
-                <span aria-hidden="true">🎬</span>
+                <span>🎬</span>
                 <h3>No encontramos esa película</h3>
-                <p>Puedes escribirnos y consultar por la película que estás buscando.</p>
+                <p>
+                    Prueba con otro nombre o escríbeme para pedir la película
+                    que estás buscando.
+                </p>
             </div>
 
         </section>
 
+        <!-- PEDIDO -->
         <section class="request-section">
             <div class="request-content">
                 <span class="request-icon" aria-hidden="true">🎬</span>
@@ -79,7 +236,10 @@
                 <div>
                     <span class="section-label">¿NO LA ENCUENTRAS?</span>
                     <h2>Puedes pedirla</h2>
-                    <p>Consulta por una película que todavía no aparece en el catálogo.</p>
+                    <p>
+                        Si no aparece en el catálogo, dime qué película buscas
+                        y puedo consultar su disponibilidad.
+                    </p>
                 </div>
             </div>
 
@@ -88,51 +248,17 @@
                 href="#"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="request-button"
-            >
-                💬 Consultar por WhatsApp
+                class="request-button">
+                💬 Pedir una película
             </a>
         </section>
 
     </main>
 
-    <!-- REPRODUCTOR DE MUESTRAS -->
-    <div
-        id="sampleModal"
-        class="sample-modal hidden"
-        aria-hidden="true"
-    >
-        <div class="sample-modal-backdrop"></div>
-
-        <section
-            class="sample-modal-content"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="sampleTitle"
-        >
-            <div class="sample-modal-header">
-                <h2 id="sampleTitle">Ver muestra</h2>
-
-                <button
-                    type="button"
-                    id="closeSample"
-                    class="sample-close-button"
-                    aria-label="Cerrar reproductor"
-                >&times;</button>
-            </div>
-
-            <div class="sample-video-container">
-                <iframe
-                    id="sampleFrame"
-                    title="Reproductor de muestra"
-                    src="about:blank"
-                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                    allowfullscreen
-                    loading="lazy"
-                ></iframe>
-            </div>
-        </section>
-    </div>
+    <footer class="site-footer">
+        <p>🎬 Películas a pedido</p>
+        <span>Gracias por tu preferencia.</span>
+    </footer>
 
     <script src="script.js"></script>
 

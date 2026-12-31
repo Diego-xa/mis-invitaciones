@@ -9,6 +9,29 @@ const anioEstrenos = "2026";
 const API_CATALOGO =
     "https://catalogo-api.TUUSUARIO.workers.dev/api/pelicula";
 
+// Precios por calidad.
+const PRECIOS = {
+    "1080p": 3.00,
+    "CAM": 3.00,
+    "4K": 5.00
+};
+
+const NOMBRES_CALIDAD = {
+    "1080p": "Full HD 1080p",
+    "CAM": "CAM · Calidad cine",
+    "4K": "Ultra HD 4K"
+};
+
+/* =========================================
+   CONFIGURACIÓN DE PAGINACIÓN
+========================================= */
+
+const PELICULAS_POR_CARGA = 6;
+
+let cantidadVisible = PELICULAS_POR_CARGA;
+let resultadosActuales = [];
+let botonVerMas = null;
+
 /* =========================================
    CATEGORÍAS
 ========================================= */
@@ -49,7 +72,7 @@ const peliculas = [
         calificacion: 7.2,
         enlaceCalificacion: "https://www.imdb.com/title/tt7526136/",
         posterAutomatico: "",
-        calidad: "Full HD",
+        calidades: ["1080p", "4K"],
 
         categoria: "Acción",
         generos: ["Aventura"],
@@ -67,7 +90,7 @@ const peliculas = [
         calificacion: 8.0,
         enlaceCalificacion: "https://www.imdb.com/title/tt22084616/",
         posterAutomatico: "",
-        calidad: "Full HD",
+        calidades: ["1080p"],
 
         categoria: "Acción",
         generos: ["Aventura", "Ciencia ficción"],
@@ -86,7 +109,7 @@ const peliculas = [
         calificacion: 6.2,
         enlaceCalificacion: "https://www.imdb.com/title/tt32393988/",
         posterAutomatico: "",
-        calidad: "Full HD",
+        calidades: ["1080p"],
 
         categoria: "Terror",
         generos: ["Suspenso"],
@@ -105,7 +128,7 @@ const peliculas = [
         calificacion: 6.4,
         enlaceCalificacion: "https://www.imdb.com/find/?q=Doing%20Life",
         posterAutomatico: "",
-        calidad: "Full HD",
+        calidades: ["1080p"],
 
         categoria: "Drama",
         generos: ["Romance"],
@@ -123,7 +146,7 @@ const peliculas = [
         calificacion: 7.4,
         enlaceCalificacion: "https://www.imdb.com/title/tt1756855/",
         posterAutomatico: "",
-        calidad: "Full HD",
+        calidades: ["1080p"],
 
         categoria: "Comedia",
         generos: ["Animación", "Familia"],
@@ -141,7 +164,7 @@ const peliculas = [
         calificacion: 8.2,
         enlaceCalificacion: "https://www.imdb.com/es/title/tt12042730/",
         posterAutomatico: "",
-        calidad: "Full HD",
+        calidades: ["1080p"],
 
         categoria: "Ciencia ficción",
         generos: ["Aventura"],
@@ -159,7 +182,7 @@ const peliculas = [
         calificacion: 6.2,
         enlaceCalificacion: "https://www.imdb.com/title/tt28650488/",
         posterAutomatico: "",
-        calidad: "Full HD",
+        calidades: ["1080p"],
 
         categoria: "Animación",
         generos: ["Aventura", "Familia"],
@@ -177,7 +200,7 @@ const peliculas = [
         calificacion: 8.2,
         enlaceCalificacion: "https://www.imdb.com/title/tt10872600/",
         posterAutomatico: "",
-        calidad: "Full HD",
+        calidades: ["1080p"],
 
         categoria: "Acción",
         generos: ["Aventura", "Ciencia ficción"],
@@ -195,7 +218,7 @@ const peliculas = [
         calificacion: 6.4,
         enlaceCalificacion: "https://www.imdb.com/title/tt3758542/",
         posterAutomatico: "",
-        calidad: "Full HD",
+        calidades: ["1080p"],
 
         categoria: "Drama",
         generos: ["Historia"],
@@ -235,6 +258,24 @@ let mostrarCategoriasAdicionales = false;
    UTILIDADES
 ========================================= */
 
+function escaparHTML(valor) {
+
+    return String(valor ?? "").replace(/[&<>"']/g, caracter => {
+
+        const caracteres = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        };
+
+        return caracteres[caracter];
+
+    });
+
+}
+
 function normalizarTexto(texto) {
 
     return String(texto ?? "")
@@ -245,8 +286,6 @@ function normalizarTexto(texto) {
 
 }
 
-// Obtiene todos los géneros de una película.
-
 function obtenerGeneros(pelicula) {
 
     return [
@@ -256,8 +295,6 @@ function obtenerGeneros(pelicula) {
 
 }
 
-// Obtiene las etiquetas especiales.
-
 function obtenerEtiquetas(pelicula) {
 
     return Array.isArray(pelicula.etiquetas)
@@ -266,22 +303,66 @@ function obtenerEtiquetas(pelicula) {
 
 }
 
-// Construye un enlace de WhatsApp.
+function obtenerCalidades(pelicula) {
 
-function crearEnlaceWhatsApp(titulo, anio) {
+    if (Array.isArray(pelicula.calidades)) {
 
-    const mensaje =
-        `Hola 👋, quisiera consultar por la película "${titulo} (${anio})" 🎬`;
+        return [...new Set(pelicula.calidades)].filter(calidad =>
+            Object.prototype.hasOwnProperty.call(PRECIOS, calidad)
+        );
+
+    }
+
+    if (pelicula.calidad === "Full HD") return ["1080p"];
+    if (pelicula.calidad === "CAM") return ["CAM"];
+    if (pelicula.calidad === "4K") return ["4K"];
+
+    return [];
+
+}
+
+/* =========================================
+   WHATSAPP
+========================================= */
+
+function crearMensajeWhatsApp(pelicula, calidad = "") {
+
+    let mensaje =
+        `Hola 👋, quisiera consultar por "${pelicula.titulo} (${pelicula.anio})".`;
+
+    if (calidad) {
+        mensaje += ` Me interesa la versión ${NOMBRES_CALIDAD[calidad] || calidad}.`;
+    }
+
+    mensaje += " ¿Podrían brindarme información para realizar el pedido? 🎬";
+
+    return mensaje;
+
+}
+
+function crearEnlaceWhatsApp(pelicula, calidad = "") {
+
+    const mensaje = crearMensajeWhatsApp(pelicula, calidad);
 
     return `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+
+}
+
+function configurarWhatsAppGeneral() {
+
+    if (!generalWhatsapp) return;
+
+    const mensaje =
+        "Hola 👋, quisiera consultar por una película 🎬";
+
+    generalWhatsapp.href =
+        `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
 
 }
 
 /* =========================================
    ENLACES DE MUESTRAS
 ========================================= */
-
-// Valida que el enlace pertenezca a Google Drive.
 
 function obtenerEnlaceMuestra(enlace) {
 
@@ -301,284 +382,6 @@ function obtenerEnlaceMuestra(enlace) {
     } catch (error) {
 
         return "";
-
-    }
-
-}
-
-/* =========================================
-   CATEGORÍAS DISPONIBLES
-========================================= */
-
-function obtenerCategoriasDisponibles() {
-
-    const categoriasDisponibles = [
-        ...CATEGORIAS_PRINCIPALES,
-        ...CATEGORIAS_ADICIONALES
-    ];
-
-    return categoriasDisponibles.filter(categoria => {
-
-        return peliculas.some(pelicula => {
-
-            return obtenerGeneros(pelicula).some(genero => {
-
-                return normalizarTexto(genero) === categoria.id;
-
-            });
-
-        });
-
-    });
-
-}
-
-/* =========================================
-   PESTAÑAS DE CATEGORÍAS
-========================================= */
-
-function crearPestanas() {
-
-    if (!genreTabs) return;
-
-    genreTabs.innerHTML = "";
-
-    const categoriasDisponibles = obtenerCategoriasDisponibles();
-
-    const categoriasPrincipales = categoriasDisponibles.filter(categoria =>
-        CATEGORIAS_PRINCIPALES.some(principal => principal.id === categoria.id)
-    );
-
-    const categoriasAdicionales = categoriasDisponibles.filter(categoria =>
-        CATEGORIAS_ADICIONALES.some(adicional => adicional.id === categoria.id)
-    );
-
-    const pestanasFijas = [
-        { id: "todos", nombre: "Todos" },
-        {
-            id: "estrenos",
-            nombre: `Estrenos ${anioEstrenos}`
-        }
-    ];
-
-    // Pestañas fijas.
-
-    pestanasFijas.forEach(pestana => {
-
-        crearBotonCategoria(pestana, false);
-
-    });
-
-    // Categorías principales.
-
-    categoriasPrincipales.forEach(categoria => {
-
-        crearBotonCategoria({
-            id: `categoria:${categoria.id}`,
-            nombre: categoria.nombre
-        }, false);
-
-    });
-
-    // Categorías adicionales.
-
-    categoriasAdicionales.forEach(categoria => {
-
-        crearBotonCategoria({
-            id: `categoria:${categoria.id}`,
-            nombre: categoria.nombre
-        }, true);
-
-    });
-
-    // Botón Ver más.
-
-    if (categoriasAdicionales.length > 0) {
-
-        const botonMas = document.createElement("button");
-
-        botonMas.type = "button";
-        botonMas.className = "genre-tab more-button";
-
-        botonMas.textContent = mostrarCategoriasAdicionales
-            ? "Ver menos −"
-            : "Ver más +";
-
-        botonMas.setAttribute(
-            "aria-expanded",
-            String(mostrarCategoriasAdicionales)
-        );
-
-        botonMas.addEventListener("click", () => {
-
-            mostrarCategoriasAdicionales = !mostrarCategoriasAdicionales;
-
-            genreTabs.classList.toggle(
-                "show-more",
-                mostrarCategoriasAdicionales
-            );
-
-            botonMas.textContent = mostrarCategoriasAdicionales
-                ? "Ver menos −"
-                : "Ver más +";
-
-            botonMas.setAttribute(
-                "aria-expanded",
-                String(mostrarCategoriasAdicionales)
-            );
-
-        });
-
-        genreTabs.appendChild(botonMas);
-
-    }
-
-    genreTabs.classList.toggle(
-        "show-more",
-        mostrarCategoriasAdicionales
-    );
-
-}
-
-// Crea un botón individual.
-
-function crearBotonCategoria(pestana, esAdicional) {
-
-    const boton = document.createElement("button");
-
-    boton.type = "button";
-    boton.className = "genre-tab";
-
-    if (esAdicional) {
-        boton.classList.add("extra-category");
-    }
-
-    boton.textContent = pestana.nombre;
-
-    const estaActiva = categoriaActiva === pestana.id;
-
-    boton.classList.toggle("active", estaActiva);
-
-    boton.setAttribute(
-        "aria-pressed",
-        String(estaActiva)
-    );
-
-    boton.addEventListener("click", () => {
-
-        categoriaActiva = pestana.id;
-
-        if (esAdicional) {
-            mostrarCategoriasAdicionales = true;
-        }
-
-        crearPestanas();
-        actualizarCatalogo();
-
-    });
-
-    genreTabs.appendChild(boton);
-
-}
-
-/* =========================================
-   FILTRAR POR CATEGORÍA
-========================================= */
-
-function perteneceACategoria(pelicula) {
-
-    if (categoriaActiva === "todos") {
-        return true;
-    }
-
-    if (categoriaActiva === "estrenos") {
-
-        return String(pelicula.anio).trim() === String(anioEstrenos);
-
-    }
-
-    if (categoriaActiva.startsWith("categoria:")) {
-
-        const categoriaSeleccionada = categoriaActiva.replace(
-            "categoria:",
-            ""
-        );
-
-        return obtenerGeneros(pelicula).some(genero => {
-
-            return normalizarTexto(genero) === categoriaSeleccionada;
-
-        });
-
-    }
-
-    return true;
-
-}
-
-/* =========================================
-   BUSCADOR
-========================================= */
-
-function coincideConBusqueda(pelicula, texto) {
-
-    const busqueda = normalizarTexto(texto);
-
-    if (!busqueda) return true;
-
-    const contenido = normalizarTexto([
-
-        pelicula.titulo,
-        pelicula.anio,
-        pelicula.calidad,
-        pelicula.categoria,
-
-        ...obtenerGeneros(pelicula),
-        ...obtenerEtiquetas(pelicula),
-
-        pelicula.descripcion,
-        pelicula.consultaOmdb
-
-    ].join(" "));
-
-    return contenido.includes(busqueda);
-
-}
-
-/* =========================================
-   TÍTULOS DE SECCIÓN
-========================================= */
-
-function actualizarTitulo() {
-
-    if (!sectionHeading || !sectionLabel) return;
-
-    if (categoriaActiva === "estrenos") {
-
-        sectionHeading.textContent = `🔥 Estrenos ${anioEstrenos}`;
-        sectionLabel.textContent = "PELÍCULAS DEL AÑO";
-
-        return;
-
-    }
-
-    if (categoriaActiva === "todos") {
-
-        sectionHeading.textContent = "🎬 Todas las películas";
-        sectionLabel.textContent = "CATÁLOGO COMPLETO";
-
-        return;
-
-    }
-
-    const categoriaSeleccionada = obtenerCategoriasDisponibles().find(
-        categoria => categoria.id === categoriaActiva.replace("categoria:", "")
-    );
-
-    if (categoriaSeleccionada) {
-
-        sectionHeading.textContent = `🎬 ${categoriaSeleccionada.nombre}`;
-        sectionLabel.textContent = "PELÍCULAS POR CATEGORÍA";
 
     }
 
@@ -630,26 +433,12 @@ function crearCalificacion(pelicula) {
 
     contenedor.append(estrellas, nota);
 
-    if (pelicula.enlaceCalificacion) {
-
-        const fuente = document.createElement("a");
-
-        fuente.className = "rating-source";
-        fuente.href = pelicula.enlaceCalificacion;
-        fuente.target = "_blank";
-        fuente.rel = "noopener noreferrer";
-        fuente.textContent = "IMDb";
-
-        contenedor.appendChild(fuente);
-
-    }
-
     return contenedor;
 
 }
 
 /* =========================================
-   CREAR ETIQUETAS
+   ETIQUETAS
 ========================================= */
 
 function crearEtiquetas(pelicula) {
@@ -679,19 +468,237 @@ function crearEtiquetas(pelicula) {
 
 }
 
+function crearEtiquetasCalidad(pelicula) {
+
+    const contenedor = document.createElement("div");
+
+    contenedor.className = "movie-quality-list";
+
+    obtenerCalidades(pelicula).forEach(calidad => {
+
+        const etiqueta = document.createElement("span");
+
+        etiqueta.className =
+            `movie-quality-option quality-${calidad.toLowerCase()}`;
+
+        etiqueta.textContent =
+            calidad === "1080p" ? "Full HD" : calidad;
+
+        contenedor.appendChild(etiqueta);
+
+    });
+
+    return contenedor;
+
+}
+
+/* =========================================
+   MODAL
+========================================= */
+
+function crearModal() {
+
+    if (document.getElementById("movieModal")) return;
+
+    const modal = document.createElement("div");
+
+    modal.id = "movieModal";
+    modal.className = "movie-modal";
+
+    modal.setAttribute("aria-hidden", "true");
+
+    modal.innerHTML = `
+        <div class="movie-modal-content"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="movieModalTitle">
+
+            <button class="movie-modal-close"
+                    type="button"
+                    aria-label="Cerrar ventana">
+                ×
+            </button>
+
+            <div id="movieModalBody"></div>
+
+        </div>
+    `;
+
+    document.body.appendChild(modal);
+
+    modal.addEventListener("click", evento => {
+
+        if (evento.target === modal) {
+            cerrarModal();
+        }
+
+    });
+
+    modal.querySelector(".movie-modal-close")
+        .addEventListener("click", cerrarModal);
+
+    document.addEventListener("keydown", evento => {
+
+        if (evento.key === "Escape") {
+            cerrarModal();
+        }
+
+    });
+
+}
+
+function abrirModal(pelicula) {
+
+    const modal = document.getElementById("movieModal");
+    const cuerpo = document.getElementById("movieModalBody");
+
+    if (!modal || !cuerpo) return;
+
+    const calidades = obtenerCalidades(pelicula);
+
+    const preciosHTML = calidades.map(calidad => {
+
+        const precio = PRECIOS[calidad];
+
+        if (precio === undefined) return "";
+
+        const enlace = crearEnlaceWhatsApp(pelicula, calidad);
+        const nombre = NOMBRES_CALIDAD[calidad] || calidad;
+
+        return `
+            <div class="movie-modal-price">
+
+                <span>${escaparHTML(nombre)}</span>
+
+                <strong>S/ ${precio.toFixed(2)}</strong>
+
+                <a href="${enlace}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    💬 Consultar ${escaparHTML(calidad)}
+                </a>
+
+            </div>
+        `;
+
+    }).join("");
+
+    const imagen = pelicula.posterAutomatico || pelicula.imagen;
+
+    const enlaceMuestra = obtenerEnlaceMuestra(pelicula.muestra);
+
+    const muestraHTML = enlaceMuestra ? `
+        <div class="movie-modal-sample">
+            <a href="${escaparHTML(enlaceMuestra)}"
+               target="_blank"
+               rel="noopener noreferrer">
+                ▶ Ver muestra
+            </a>
+        </div>
+    ` : "";
+
+    cuerpo.innerHTML = `
+
+        <div class="movie-modal-main">
+
+            <img class="movie-modal-poster"
+                 src="${escaparHTML(imagen)}"
+                 alt="Póster de ${escaparHTML(pelicula.titulo)}">
+
+            <div>
+
+                <h2 class="movie-modal-title" id="movieModalTitle">
+                    ${escaparHTML(pelicula.titulo)}
+                </h2>
+
+                <span class="movie-modal-year">
+                    ${escaparHTML(pelicula.anio)}
+                </span>
+
+                <div id="modalRating"></div>
+
+                <p class="movie-modal-genres">
+                    ${escaparHTML(obtenerGeneros(pelicula).join(" · "))}
+                </p>
+
+                ${pelicula.enlaceCalificacion ? `
+                    <a class="movie-modal-imdb"
+                       href="${escaparHTML(pelicula.enlaceCalificacion)}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Ver en IMDb ↗
+                    </a>
+                ` : ""}
+
+            </div>
+
+        </div>
+
+        <p class="movie-modal-description">
+            ${escaparHTML(pelicula.descripcion || "No hay descripción disponible.")}
+        </p>
+
+        ${muestraHTML}
+
+        <div class="movie-modal-section">
+
+            <h4>Selecciona tu calidad</h4>
+
+            <div class="movie-modal-prices">
+                ${preciosHTML || "<p>No hay calidades disponibles.</p>"}
+            </div>
+
+            <p class="movie-modal-price-note">
+                El precio es por película. Las versiones disponibles dependen
+                de cada título.
+            </p>
+
+        </div>
+
+    `;
+
+    const rating = cuerpo.querySelector("#modalRating");
+
+    if (rating) {
+        rating.appendChild(crearCalificacion(pelicula));
+    }
+
+    modal.classList.add("active");
+    modal.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+
+}
+
+function cerrarModal() {
+
+    const modal = document.getElementById("movieModal");
+
+    if (!modal) return;
+
+    modal.classList.remove("active");
+    modal.setAttribute("aria-hidden", "true");
+
+    document.body.style.overflow = "";
+
+}
+
 /* =========================================
    CREAR TARJETA
 ========================================= */
 
 function crearTarjeta(pelicula) {
 
-    // Tarjeta.
-
     const tarjeta = document.createElement("article");
 
     tarjeta.className = "movie-card";
+    tarjeta.tabIndex = 0;
+    tarjeta.setAttribute("role", "button");
 
-    // Imagen.
+    tarjeta.setAttribute(
+        "aria-label",
+        `Ver detalles de ${pelicula.titulo}`
+    );
 
     const posterWrapper = document.createElement("div");
 
@@ -720,27 +727,7 @@ function crearTarjeta(pelicula) {
 
     }, { once: true });
 
-    // Año y calidad.
-
-    const meta = document.createElement("div");
-
-    meta.className = "movie-meta";
-
-    const anio = document.createElement("span");
-
-    anio.className = "movie-year";
-    anio.textContent = pelicula.anio;
-
-    const calidad = document.createElement("span");
-
-    calidad.className = "movie-quality";
-    calidad.textContent = pelicula.calidad;
-
-    meta.append(anio, calidad);
-
-    posterWrapper.append(imagen, meta);
-
-    // Información.
+    posterWrapper.appendChild(imagen);
 
     const info = document.createElement("div");
 
@@ -759,58 +746,7 @@ function crearTarjeta(pelicula) {
     genero.textContent = obtenerGeneros(pelicula).join(" · ");
 
     const etiquetas = crearEtiquetas(pelicula);
-
-    const descripcion = document.createElement("p");
-
-    descripcion.className = "movie-description";
-    descripcion.textContent = pelicula.descripcion;
-
-    // Botones.
-
-    const acciones = document.createElement("div");
-
-    acciones.className = "movie-actions";
-
-    // Botón para abrir la muestra directamente en Google Drive.
-
-    if (pelicula.muestra && pelicula.muestra.trim()) {
-
-        const enlaceMuestra = obtenerEnlaceMuestra(pelicula.muestra);
-
-        if (enlaceMuestra) {
-
-            const botonMuestra = document.createElement("a");
-
-            botonMuestra.className = "movie-button sample-button";
-            botonMuestra.href = enlaceMuestra;
-            botonMuestra.target = "_blank";
-            botonMuestra.rel = "noopener noreferrer";
-            botonMuestra.textContent = "▶ Ver muestra";
-
-            acciones.appendChild(botonMuestra);
-
-        }
-
-    }
-
-    // Botón de WhatsApp.
-
-    const botonWhatsApp = document.createElement("a");
-
-    botonWhatsApp.className = "movie-button";
-
-    botonWhatsApp.href = crearEnlaceWhatsApp(
-        pelicula.titulo,
-        pelicula.anio
-    );
-
-    botonWhatsApp.target = "_blank";
-    botonWhatsApp.rel = "noopener noreferrer";
-    botonWhatsApp.textContent = "💬 Consultar";
-
-    acciones.appendChild(botonWhatsApp);
-
-    // Unir elementos.
+    const calidades = crearEtiquetasCalidad(pelicula);
 
     info.append(
         titulo,
@@ -822,39 +758,365 @@ function crearTarjeta(pelicula) {
         info.appendChild(etiquetas);
     }
 
-    info.append(
-        descripcion,
-        acciones
-    );
+    if (obtenerCalidades(pelicula).length > 0) {
+        info.appendChild(calidades);
+    }
 
     tarjeta.append(
         posterWrapper,
         info
     );
 
+    tarjeta.addEventListener("click", () => {
+        abrirModal(pelicula);
+    });
+
+    tarjeta.addEventListener("keydown", evento => {
+
+        if (evento.key === "Enter" || evento.key === " ") {
+
+            evento.preventDefault();
+            abrirModal(pelicula);
+
+        }
+
+    });
+
     return tarjeta;
 
 }
 
 /* =========================================
-   MOSTRAR PELÍCULAS
+   CATEGORÍAS DISPONIBLES
+========================================= */
+
+function obtenerCategoriasDisponibles() {
+
+    const todas = [
+        ...CATEGORIAS_PRINCIPALES,
+        ...CATEGORIAS_ADICIONALES
+    ];
+
+    return todas.filter(categoria => {
+
+        return peliculas.some(pelicula => {
+
+            return obtenerGeneros(pelicula).some(genero => {
+
+                return normalizarTexto(genero) === categoria.id;
+
+            });
+
+        });
+
+    });
+
+}
+
+/* =========================================
+   PESTAÑAS DE CATEGORÍAS
+========================================= */
+
+function crearPestanas() {
+
+    if (!genreTabs) return;
+
+    genreTabs.innerHTML = "";
+
+    const disponibles = obtenerCategoriasDisponibles();
+
+    const principales = disponibles.filter(categoria =>
+        CATEGORIAS_PRINCIPALES.some(item => item.id === categoria.id)
+    );
+
+    const adicionales = disponibles.filter(categoria =>
+        CATEGORIAS_ADICIONALES.some(item => item.id === categoria.id)
+    );
+
+    const fijas = [
+        { id: "todos", nombre: "Todos" },
+        {
+            id: "estrenos",
+            nombre: `Estrenos ${anioEstrenos}`
+        }
+    ];
+
+    fijas.forEach(pestana => {
+        crearBotonCategoria(pestana, false);
+    });
+
+    principales.forEach(categoria => {
+
+        crearBotonCategoria({
+            id: `categoria:${categoria.id}`,
+            nombre: categoria.nombre
+        }, false);
+
+    });
+
+    adicionales.forEach(categoria => {
+
+        crearBotonCategoria({
+            id: `categoria:${categoria.id}`,
+            nombre: categoria.nombre
+        }, true);
+
+    });
+
+    if (adicionales.length > 0) {
+
+        const botonMas = document.createElement("button");
+
+        botonMas.type = "button";
+        botonMas.className = "genre-tab more-button";
+
+        botonMas.textContent = mostrarCategoriasAdicionales
+            ? "Ver menos −"
+            : "Ver más +";
+
+        botonMas.setAttribute(
+            "aria-expanded",
+            String(mostrarCategoriasAdicionales)
+        );
+
+        botonMas.addEventListener("click", () => {
+
+            mostrarCategoriasAdicionales = !mostrarCategoriasAdicionales;
+
+            genreTabs.classList.toggle(
+                "show-more",
+                mostrarCategoriasAdicionales
+            );
+
+            botonMas.textContent = mostrarCategoriasAdicionales
+                ? "Ver menos −"
+                : "Ver más +";
+
+            botonMas.setAttribute(
+                "aria-expanded",
+                String(mostrarCategoriasAdicionales)
+            );
+
+        });
+
+        genreTabs.appendChild(botonMas);
+
+    }
+
+    genreTabs.classList.toggle(
+        "show-more",
+        mostrarCategoriasAdicionales
+    );
+
+}
+
+function crearBotonCategoria(pestana, esAdicional) {
+
+    const boton = document.createElement("button");
+
+    boton.type = "button";
+    boton.className = "genre-tab";
+
+    if (esAdicional) {
+        boton.classList.add("extra-category");
+    }
+
+    boton.textContent = pestana.nombre;
+
+    const activa = categoriaActiva === pestana.id;
+
+    boton.classList.toggle("active", activa);
+
+    boton.setAttribute(
+        "aria-pressed",
+        String(activa)
+    );
+
+    boton.addEventListener("click", () => {
+
+        categoriaActiva = pestana.id;
+
+        if (esAdicional) {
+            mostrarCategoriasAdicionales = true;
+        }
+
+        crearPestanas();
+        actualizarCatalogo();
+
+    });
+
+    genreTabs.appendChild(boton);
+
+}
+
+/* =========================================
+   FILTRAR POR CATEGORÍA
+========================================= */
+
+function perteneceACategoria(pelicula) {
+
+    if (categoriaActiva === "todos") {
+        return true;
+    }
+
+    if (categoriaActiva === "estrenos") {
+
+        return String(pelicula.anio).trim() === String(anioEstrenos);
+
+    }
+
+    if (categoriaActiva.startsWith("categoria:")) {
+
+        const seleccionada = categoriaActiva.replace(
+            "categoria:",
+            ""
+        );
+
+        return obtenerGeneros(pelicula).some(genero => {
+
+            return normalizarTexto(genero) === seleccionada;
+
+        });
+
+    }
+
+    return true;
+
+}
+
+/* =========================================
+   BUSCADOR
+========================================= */
+
+function coincideConBusqueda(pelicula, texto) {
+
+    const busqueda = normalizarTexto(texto);
+
+    if (!busqueda) return true;
+
+    const contenido = normalizarTexto([
+
+        pelicula.titulo,
+        pelicula.anio,
+        ...obtenerCalidades(pelicula),
+        pelicula.categoria,
+
+        ...obtenerGeneros(pelicula),
+        ...obtenerEtiquetas(pelicula),
+
+        pelicula.descripcion,
+        pelicula.consultaOmdb
+
+    ].join(" "));
+
+    return contenido.includes(busqueda);
+
+}
+
+/* =========================================
+   TÍTULOS DE SECCIÓN
+========================================= */
+
+function actualizarTitulo() {
+
+    if (!sectionHeading || !sectionLabel) return;
+
+    if (categoriaActiva === "estrenos") {
+
+        sectionHeading.textContent = `🔥 Estrenos ${anioEstrenos}`;
+        sectionLabel.textContent = "PELÍCULAS DEL AÑO";
+
+        return;
+
+    }
+
+    if (categoriaActiva === "todos") {
+
+        sectionHeading.textContent = "🎬 Todas las películas";
+        sectionLabel.textContent = "CATÁLOGO COMPLETO";
+
+        return;
+
+    }
+
+    const categoria = obtenerCategoriasDisponibles().find(
+        item => item.id === categoriaActiva.replace("categoria:", "")
+    );
+
+    if (categoria) {
+
+        sectionHeading.textContent = `🎬 ${categoria.nombre}`;
+        sectionLabel.textContent = "PELÍCULAS POR CATEGORÍA";
+
+    }
+
+}
+
+/* =========================================
+   BOTÓN VER MÁS
+========================================= */
+
+function crearBotonVerMas() {
+
+    if (!moviesGrid || botonVerMas) return;
+
+    botonVerMas = document.createElement("button");
+
+    botonVerMas.type = "button";
+    botonVerMas.id = "loadMoreMovies";
+    botonVerMas.className = "load-more-button";
+    botonVerMas.textContent = "Ver más películas ↓";
+
+    botonVerMas.addEventListener("click", () => {
+
+        cantidadVisible += PELICULAS_POR_CARGA;
+
+        mostrarPeliculas(resultadosActuales);
+
+    });
+
+    // Insertar el botón debajo del catálogo.
+    moviesGrid.insertAdjacentElement("afterend", botonVerMas);
+
+}
+
+/* =========================================
+   MOSTRAR PELÍCULAS CON PAGINACIÓN
 ========================================= */
 
 function mostrarPeliculas(lista) {
 
     if (!moviesGrid || !movieCount || !noResults) return;
 
+    // Crear el botón automáticamente.
+    crearBotonVerMas();
+
+    // Limpiar tarjetas anteriores.
     moviesGrid.innerHTML = "";
 
-    movieCount.textContent =
-        `${lista.length} ${lista.length === 1 ? "película" : "películas"}`;
+    // Obtener únicamente las películas visibles.
+    const peliculasMostrar = lista.slice(0, cantidadVisible);
 
+    // Actualizar contador.
+    if (lista.length === 0) {
+
+        movieCount.textContent = "0 películas";
+
+    } else {
+
+        movieCount.textContent =
+            `Mostrando ${peliculasMostrar.length} de ${lista.length} películas`;
+
+    }
+
+    // Mostrar mensaje cuando no hay resultados.
     noResults.classList.toggle(
         "hidden",
         lista.length !== 0
     );
 
-    lista.forEach(pelicula => {
+    // Crear tarjetas.
+    peliculasMostrar.forEach(pelicula => {
 
         const tarjeta = crearTarjeta(pelicula);
 
@@ -862,19 +1124,48 @@ function mostrarPeliculas(lista) {
 
     });
 
+    // Controlar visibilidad del botón.
+    if (botonVerMas) {
+
+        const quedanPeliculas =
+            peliculasMostrar.length < lista.length;
+
+        botonVerMas.style.display =
+            quedanPeliculas ? "block" : "none";
+
+        if (quedanPeliculas) {
+
+            const restantes = lista.length - peliculasMostrar.length;
+
+            botonVerMas.textContent =
+                `Ver más películas (${restantes}) ↓`;
+
+        }
+
+    }
+
 }
 
 /* =========================================
    ACTUALIZAR CATÁLOGO
 ========================================= */
 
-function actualizarCatalogo() {
+function actualizarCatalogo(reiniciarPaginacion = true) {
 
     actualizarTitulo();
 
+    // Reiniciar a las primeras seis al cambiar búsqueda
+    // o categoría.
+    if (reiniciarPaginacion) {
+
+        cantidadVisible = PELICULAS_POR_CARGA;
+
+    }
+
     const texto = searchInput ? searchInput.value : "";
 
-    const resultados = peliculas.filter(pelicula => {
+    // Filtrar todo el catálogo, no solamente las visibles.
+    resultadosActuales = peliculas.filter(pelicula => {
 
         return (
             perteneceACategoria(pelicula) &&
@@ -883,23 +1174,7 @@ function actualizarCatalogo() {
 
     });
 
-    mostrarPeliculas(resultados);
-
-}
-
-/* =========================================
-   CONFIGURAR WHATSAPP GENERAL
-========================================= */
-
-function configurarWhatsAppGeneral() {
-
-    if (!generalWhatsapp) return;
-
-    const mensaje =
-        "Hola 👋, quisiera consultar por una película 🎬";
-
-    generalWhatsapp.href =
-        `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+    mostrarPeliculas(resultadosActuales);
 
 }
 
@@ -919,7 +1194,6 @@ async function obtenerDatosAutomaticos(pelicula) {
     }
 
     const titulo = pelicula.consultaOmdb || pelicula.titulo;
-
     const clave = `${titulo}-${pelicula.anio}`;
 
     if (consultasRealizadas.has(clave)) {
@@ -970,8 +1244,6 @@ async function obtenerDatosAutomaticos(pelicula) {
 
 }
 
-// Actualiza calificaciones y pósteres cuando OMDb está configurado.
-
 async function cargarDatosAutomaticos() {
 
     if (
@@ -1015,7 +1287,8 @@ async function cargarDatosAutomaticos() {
 
     );
 
-    actualizarCatalogo();
+    // Actualizar tarjetas sin reiniciar la paginación.
+    actualizarCatalogo(false);
 
 }
 
@@ -1023,26 +1296,28 @@ async function cargarDatosAutomaticos() {
    INICIALIZACIÓN
 ========================================= */
 
-// Buscador.
+// Crear modal.
+crearModal();
 
+// Buscador.
 if (searchInput) {
 
-    searchInput.addEventListener("input", actualizarCatalogo);
+    searchInput.addEventListener("input", () => {
+
+        actualizarCatalogo();
+
+    });
 
 }
 
 // WhatsApp.
-
 configurarWhatsAppGeneral();
 
 // Categorías.
-
 crearPestanas();
 
-// Mostrar catálogo inicial.
-
+// Catálogo inicial.
 actualizarCatalogo();
 
 // Consultar datos externos si la API está configurada.
-
 cargarDatosAutomaticos();

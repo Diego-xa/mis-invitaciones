@@ -1,96 +1,71 @@
+
 /* =========================================
-   CONFIGURACIÓN GENERAL
+   VARIABLES
 ========================================= */
 
 :root {
-    --fondo: #151527;
-    --fondo-secundario: #1b1b32;
-    --fondo-tarjeta: #202039;
-    --borde: #34344d;
-
-    --texto: #f5f5f5;
-    --texto-secundario: #b5b5c7;
-
+    --bg: #151527;
+    --bg-secondary: #1b1b32;
+    --card: #202039;
+    --card-hover: #272744;
+    --border: #34344d;
+    --text: #f5f5f5;
+    --text-secondary: #b5b5c7;
+    --text-muted: #9292aa;
     --accent: #02ffa1;
     --accent-hover: #52ffc0;
+    --max-width: 1280px;
+
+    --fondo: var(--bg);
+    --fondo-secundario: var(--bg-secondary);
+    --fondo-tarjeta: var(--card);
+    --borde: var(--border);
+    --texto: var(--text);
+    --texto-secundario: var(--text-secondary);
     --accent-oscuro: #092c24;
-
     --verde-whatsapp: #02ffa1;
-
     --radio: 14px;
     --transicion: 0.25s ease;
 }
 
-/* =========================================
-   REINICIO
-========================================= */
+/* RESET */
 
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 20px;
 }
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: var(--fondo);
-    color: var(--texto);
-    line-height: 1.6;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
 }
-
-body.sample-modal-open {
-    overflow: hidden;
-    touch-action: none;
-}
-
-button,
-input {
-    font: inherit;
-}
-
-button,
-a {
-    -webkit-tap-highlight-color: transparent;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-.hidden {
-    display: none !important;
-}
-
-/* =========================================
-   CONTENEDOR
-========================================= */
 
 .container {
-    width: min(1200px, 92%);
-    margin: 0 auto;
+    width: min(calc(100% - 40px), var(--max-width));
+    margin-inline: auto;
 }
 
 /* =========================================
-   ENCABEZADO
+   HERO
 ========================================= */
 
 .hero {
-    min-height: 340px;
+    min-height: 520px;
     display: flex;
     align-items: center;
-
     background:
-        radial-gradient(circle at 85% 20%, #153b35 0%, transparent 35%),
-        linear-gradient(135deg, #1b1b32, #151527);
-
-    border-bottom: 1px solid var(--borde);
-    padding: 60px 0;
+        radial-gradient(circle at 80% 20%, rgba(41, 41, 75, 0.55) 0%, transparent 35%),
+        radial-gradient(circle at 20% 80%, rgba(27, 27, 50, 0.7) 0%, transparent 40%),
+        var(--bg);
+    border-bottom: 1px solid var(--border);
 }
 
 .hero-content {
@@ -99,22 +74,27 @@ a {
 }
 
 .hero-text {
-    max-width: 650px;
+    max-width: 720px;
 }
 
 .eyebrow {
-    display: inline-block;
+    display: inline-flex;
+    padding: 8px 13px;
+    border: 1px solid rgba(2, 255, 161, 0.3);
+    border-radius: 100px;
+    background: rgba(2, 255, 161, 0.07);
     color: var(--accent);
     font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    margin-bottom: 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 22px;
 }
 
 .hero h1 {
-    font-size: clamp(38px, 6vw, 65px);
-    line-height: 1.1;
-    margin-bottom: 20px;
+    font-size: clamp(42px, 7vw, 82px);
+    line-height: 0.98;
+    letter-spacing: -3px;
+    margin-bottom: 25px;
 }
 
 .hero h1 span {
@@ -122,24 +102,227 @@ a {
 }
 
 .hero p {
-    color: var(--texto-secundario);
-    font-size: 16px;
-    margin-bottom: 28px;
+    max-width: 600px;
+    color: var(--text-secondary);
+    font-size: clamp(16px, 2vw, 19px);
+    line-height: 1.6;
+    margin-bottom: 30px;
 }
 
 .hero-button {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding-inline: 22px;
+    border-radius: 10px;
     background: var(--accent);
-    color: #101020;
-    font-weight: bold;
-    padding: 12px 25px;
-    border-radius: 9px;
-    transition: var(--transicion);
+    color: #080808;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform 0.2s, background 0.2s;
 }
 
 .hero-button:hover {
-    background: var(--accent-hover);
     transform: translateY(-2px);
+    background: var(--accent-hover);
+}
+
+/* =========================================
+   DESPLEGABLES DE INFORMACIÓN
+========================================= */
+
+.info-dropdowns {
+    display: grid;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.info-dropdown {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--bg-secondary);
+    overflow: hidden;
+}
+
+.info-dropdown summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 19px 21px;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    list-style: none;
+}
+
+.info-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.info-dropdown summary:hover {
+    color: var(--accent);
+}
+
+.dropdown-arrow {
+    color: var(--accent);
+    font-size: 22px;
+    transition: transform 0.25s ease;
+}
+
+.info-dropdown[open] .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+.dropdown-content {
+    padding: 0 21px 21px;
+    animation: dropdownAppear 0.25s ease;
+}
+
+@keyframes dropdownAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   CÓMO FUNCIONA
+========================================= */
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.process-item {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+}
+
+.process-number {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+
+.process-item h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.process-item p {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.process-note,
+.price-note {
+    margin-top: 15px;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.025);
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.process-note strong,
+.price-note strong {
+    color: var(--accent);
+}
+
+/* =========================================
+   PREGUNTA FRECUENTE
+========================================= */
+
+.faq-item {
+    margin-top: 16px;
+    padding: 17px;
+    border: 1px solid rgba(2, 255, 161, 0.2);
+    border-radius: 10px;
+    background: rgba(2, 255, 161, 0.035);
+}
+
+.faq-item h3 {
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.faq-item p {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.faq-item strong {
+    color: var(--accent);
+}
+
+.faq-recommendation {
+    margin-top: 8px;
+}
+
+/* =========================================
+   PRECIOS
+========================================= */
+
+.price-intro {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.price-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.price-card {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--card);
+}
+
+.price-quality {
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.price-card strong {
+    color: var(--accent);
+    font-size: 25px;
+}
+
+.price-card small {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.duration-note {
+    border-color: rgba(2, 255, 161, 0.2);
 }
 
 /* =========================================
@@ -148,155 +331,106 @@ a {
 
 .search-section {
     display: flex;
+    align-items: end;
     justify-content: space-between;
-    align-items: center;
-    gap: 25px;
-    padding: 45px 0 30px;
+    gap: 30px;
+    padding-block: 55px 25px;
 }
 
 .search-section h2 {
-    font-size: 27px;
-    margin-bottom: 4px;
+    font-size: 30px;
+    margin-bottom: 7px;
 }
 
 .search-section p {
-    color: var(--texto-secundario);
-    font-size: 14px;
+    color: var(--text-secondary);
 }
 
 .search-box {
+    width: min(360px, 100%);
+    height: 50px;
     display: flex;
     align-items: center;
-    gap: 12px;
-
-    width: min(360px, 100%);
-
-    background: var(--fondo-secundario);
-    border: 1px solid var(--borde);
-    border-radius: 12px;
-
-    padding: 0 15px;
-    transition: var(--transicion);
-}
-
-.search-box:focus-within {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(2, 255, 161, 0.08);
+    gap: 10px;
+    padding-inline: 15px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
 }
 
 .search-box span {
-    font-size: 18px;
+    color: var(--text-muted);
 }
 
 .search-box input {
     width: 100%;
+    height: 100%;
+    border: 0;
+    outline: 0;
     background: transparent;
-    border: none;
-    outline: none;
-    color: var(--texto);
-    padding: 14px 0;
+    color: white;
+    font-size: 15px;
 }
 
 .search-box input::placeholder {
-    color: var(--texto-secundario);
+    color: #9292aa;
 }
 
-/* =========================================
-   CATÁLOGO
-========================================= */
-
-.catalog-section {
-    padding-bottom: 50px;
+.search-box:focus-within {
+    border-color: var(--accent);
 }
 
 /* =========================================
    CATEGORÍAS
 ========================================= */
 
-.genre-tabs {
-    position: relative;
-    z-index: 10;
-
+.category-tabs {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 9px;
-
-    width: 100%;
-    margin-bottom: 35px;
+    padding: 2px 1px 13px;
+    margin-bottom: 25px;
 }
 
 .genre-tab {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-
+    flex: 0 0 auto;
     min-height: 40px;
-    padding: 9px 16px;
-
-    border: 1px solid var(--borde);
-    border-radius: 10px;
-
-    background: var(--fondo-secundario);
-    color: var(--texto-secundario);
-
-    cursor: pointer;
+    padding: 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--card);
+    color: #c8c8c8;
+    font: inherit;
     font-size: 13px;
-    font-weight: bold;
+    font-weight: 700;
     white-space: nowrap;
-
-    transition: var(--transicion);
+    cursor: pointer;
+    transition: 0.2s;
 }
 
 .genre-tab:hover {
-    background: rgba(2, 255, 161, 0.08);
-    border-color: var(--accent);
-    color: var(--accent);
+    background: #30304a;
+    color: white;
 }
 
 .genre-tab.active {
     background: var(--accent);
+    color: #080808;
     border-color: var(--accent);
-    color: #101020;
-    box-shadow: 0 4px 15px rgba(2, 255, 161, 0.15);
 }
-
-.genre-tab.active:hover {
-    background: var(--accent-hover);
-    color: #101020;
-}
-
-.genre-tab:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-}
-
-/* Categorías adicionales */
 
 .genre-tab.extra-category {
     display: none;
 }
 
-.genre-tabs.show-more .genre-tab.extra-category {
+.category-tabs.show-more .genre-tab.extra-category {
     display: inline-flex;
 }
 
-/* Botón Ver más */
-
-.genre-tab.more-button {
-    background: transparent;
-    color: var(--accent);
-    border-color: var(--accent);
-}
-
-.genre-tab.more-button:hover {
-    background: var(--accent-oscuro);
-}
-
-.genre-tab.more-button.active {
-    background: var(--accent-oscuro);
-    color: var(--accent);
-    box-shadow: none;
+.genre-tab:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 
 /* =========================================
@@ -305,74 +439,70 @@ a {
 
 .section-title {
     display: flex;
-    justify-content: space-between;
     align-items: end;
-    gap: 15px;
-    margin-bottom: 25px;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
 }
 
 .section-label {
     display: block;
     color: var(--accent);
     font-size: 11px;
-    font-weight: bold;
+    font-weight: 800;
     letter-spacing: 1.5px;
-    margin-bottom: 5px;
+    margin-bottom: 7px;
 }
 
 .section-title h2 {
-    font-size: 25px;
+    font-size: 27px;
 }
 
 .movie-count {
-    color: var(--texto-secundario);
+    color: var(--text-muted);
     font-size: 13px;
-    white-space: nowrap;
-    padding-bottom: 5px;
 }
 
 /* =========================================
-   TARJETAS DE PELÍCULAS
+   GRID DE PELÍCULAS
 ========================================= */
 
 .movies-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
     gap: 22px;
 }
 
 .movie-card {
     min-width: 0;
-    height: 100%;
-
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-
-    background: var(--fondo-tarjeta);
-    border: 1px solid var(--borde);
-    border-radius: var(--radio);
-    overflow: hidden;
-
-    transition: var(--transicion);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 0.25s, border-color 0.25s, background 0.25s;
 }
 
 .movie-card:hover {
     transform: translateY(-5px);
+    background: var(--card-hover);
     border-color: var(--accent);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
 }
 
-/* =========================================
-   IMÁGENES
-========================================= */
+.movie-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* PÓSTER */
 
 .movie-poster-wrapper {
     position: relative;
-    width: 100%;
     aspect-ratio: 2 / 3;
     overflow: hidden;
-    background: var(--fondo-secundario);
-    flex-shrink: 0;
+    background: #202039;
 }
 
 .movie-poster {
@@ -380,176 +510,119 @@ a {
     height: 100%;
     display: block;
     object-fit: cover;
-    transition: transform 0.4s ease;
+    transition: transform 0.35s;
 }
 
 .movie-card:hover .movie-poster {
-    transform: scale(1.04);
+    transform: scale(1.03);
 }
 
-/* =========================================
-   METADATOS
-========================================= */
-
-.movie-meta {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    right: 12px;
-
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-}
-
-.movie-year,
-.movie-quality {
-    background: rgba(15, 15, 30, 0.9);
-    color: var(--texto);
-    font-size: 11px;
-    font-weight: bold;
-    padding: 5px 9px;
-    border-radius: 6px;
-}
-
-.movie-quality {
-    color: var(--accent);
-}
-
-/* =========================================
-   INFORMACIÓN
-========================================= */
+/* INFORMACIÓN */
 
 .movie-info {
-    flex: 1;
-
+    padding: 15px;
     display: flex;
     flex-direction: column;
-
-    padding: 16px 16px 10px;
+    flex: 1;
 }
 
 .movie-title {
     font-size: 17px;
-    line-height: 1.35;
+    line-height: 1.25;
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+.movie-genre {
+    color: var(--text-muted);
+    font-size: 12px;
     margin-bottom: 10px;
 }
+
+.movie-description {
+    display: none !important;
+}
+
+/* =========================================
+   CALIFICACIONES
+========================================= */
 
 .movie-rating {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 5px;
+    margin: 3px 0 8px;
     font-size: 12px;
-    margin-bottom: 10px;
 }
 
 .rating-stars {
-    color: #ffc83d;
+    color: #ffc857;
     letter-spacing: 1px;
 }
 
 .rating-score {
-    color: var(--texto);
-    font-weight: bold;
-}
-
-.rating-source {
-    color: var(--accent);
-    text-decoration: underline;
-    font-size: 11px;
+    color: var(--text-secondary);
+    font-weight: 700;
 }
 
 .rating-unavailable {
-    color: var(--texto-secundario);
+    color: var(--text-muted);
 }
 
-.movie-genre {
-    color: var(--accent);
-    font-size: 12px;
-    font-weight: bold;
-    margin-bottom: 9px;
-}
-
-.movie-description {
-    color: var(--texto-secundario);
-    font-size: 13px;
-    line-height: 1.6;
-    margin-bottom: 18px;
-}
-
-/* Etiquetas adicionales */
+/* =========================================
+   ETIQUETAS
+========================================= */
 
 .movie-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 13px;
+    gap: 5px;
+    margin-top: 3px;
 }
 
 .movie-tag {
-    display: inline-block;
-    padding: 3px 8px;
-
-    border: 1px solid var(--borde);
-    border-radius: 6px;
-
-    color: var(--texto-secundario);
-    background: rgba(255, 255, 255, 0.025);
-
+    padding: 4px 7px;
+    border-radius: 5px;
+    background: #30304a;
+    color: #c8c8dc;
     font-size: 10px;
-    font-weight: bold;
+    font-weight: 700;
 }
 
 /* =========================================
-   BOTONES DE PELÍCULAS
+   CALIDADES
 ========================================= */
 
-.movie-actions {
+.movie-quality-list {
     display: flex;
-    flex-direction: column;
-    gap: 9px;
-
-    margin-top: auto;
-    padding-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
 }
 
-.movie-button {
-    display: flex;
-    justify-content: center;
+.movie-quality-option {
+    display: inline-flex;
     align-items: center;
-
-    width: 100%;
-    min-height: 39px;
-    padding: 9px 12px;
-
-    border: 1px solid var(--accent);
-    border-radius: 8px;
-
-    background: var(--accent);
-    color: #101020;
-
-    font-size: 12px;
-    font-weight: bold;
-    text-align: center;
-
-    cursor: pointer;
-    transition: var(--transicion);
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 800;
 }
 
-.movie-button:hover {
-    background: var(--accent-hover);
-    transform: translateY(-2px);
+.movie-quality-option.quality-1080p {
+    background: #263d65;
+    color: #a8caff;
 }
 
-.sample-button {
-    background: transparent;
-    color: var(--accent);
+.movie-quality-option.quality-cam {
+    background: #49351c;
+    color: #ffd18a;
 }
 
-.sample-button:hover {
-    background: var(--accent-oscuro);
-    color: var(--accent);
+.movie-quality-option.quality-4k {
+    background: #092c24;
+    color: #02ffa1;
 }
 
 /* =========================================
@@ -557,244 +630,332 @@ a {
 ========================================= */
 
 .no-results {
+    padding: 60px 20px;
     text-align: center;
-    padding: 55px 20px;
-
-    background: var(--fondo-secundario);
-    border: 1px solid var(--borde);
-    border-radius: var(--radio);
+    border: 1px dashed var(--border);
+    border-radius: 14px;
 }
 
-.no-results > span {
+.no-results span {
+    display: block;
     font-size: 40px;
+    margin-bottom: 15px;
 }
 
 .no-results h3 {
-    margin: 12px 0 5px;
+    margin-bottom: 8px;
 }
 
 .no-results p {
-    color: var(--texto-secundario);
-    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.hidden {
+    display: none !important;
 }
 
 /* =========================================
-   SOLICITAR PELÍCULA
+   SECCIÓN DE PEDIDO
 ========================================= */
 
 .request-section {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 25px;
-
-    background: var(--fondo-secundario);
-    border: 1px solid var(--borde);
-    border-radius: var(--radio);
-
+    justify-content: space-between;
+    gap: 30px;
+    margin-block: 75px;
     padding: 30px;
-    margin: 10px 0 60px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--bg-secondary);
 }
 
 .request-content {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 20px;
 }
 
 .request-icon {
-    font-size: 35px;
+    display: grid;
+    place-items: center;
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: var(--accent-oscuro);
+    color: var(--accent);
+    font-size: 25px;
 }
 
 .request-content h2 {
-    font-size: 22px;
-    margin-bottom: 5px;
+    font-size: 24px;
+    margin-bottom: 7px;
 }
 
 .request-content p {
-    color: var(--texto-secundario);
-    font-size: 13px;
+    max-width: 600px;
+    color: var(--text-secondary);
+    line-height: 1.5;
 }
 
 .request-button {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding-inline: 20px;
     flex-shrink: 0;
-
+    border-radius: 10px;
     background: var(--accent);
-    color: #101020;
-
-    padding: 12px 20px;
-    border-radius: 9px;
-
-    font-size: 13px;
-    font-weight: bold;
-
-    transition: var(--transicion);
+    color: #080808;
+    text-decoration: none;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background 0.2s, transform 0.2s;
 }
 
 .request-button:hover {
     background: var(--accent-hover);
-    transform: translateY(-2px);
+    transform: translateY(-1px);
 }
 
 /* =========================================
-   MODAL DE MUESTRAS
+   MODAL DE PELÍCULAS
 ========================================= */
 
-.sample-modal {
+.movie-modal {
     position: fixed;
     inset: 0;
-    z-index: 1000;
-
+    z-index: 9999;
     display: flex;
     align-items: center;
     justify-content: center;
-
-    padding:
-        max(16px, env(safe-area-inset-top))
-        max(16px, env(safe-area-inset-right))
-        max(16px, env(safe-area-inset-bottom))
-        max(16px, env(safe-area-inset-left));
-
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    padding: 20px;
+    background: rgba(5, 5, 15, .82);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: .25s ease;
 }
 
-.sample-modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.88);
+.movie-modal.active {
+    opacity: 1;
+    visibility: visible;
 }
 
-.sample-modal-content {
+.movie-modal-content {
     position: relative;
-    z-index: 1;
-
-    width: min(900px, 100%);
-    max-height: 100%;
-
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
     background: var(--fondo-secundario);
     border: 1px solid var(--borde);
-    border-radius: var(--radio);
-
-    overflow: hidden;
+    border-radius: 16px;
+    padding: 22px;
+    transform: translateY(15px);
+    transition: .25s ease;
 }
 
-.sample-modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-
-    min-height: 60px;
-    padding: 12px 18px;
-
-    border-bottom: 1px solid var(--borde);
+.movie-modal.active .movie-modal-content {
+    transform: translateY(0);
 }
 
-.sample-modal-header h2 {
-    min-width: 0;
-    font-size: 16px;
-    line-height: 1.4;
-    overflow-wrap: anywhere;
-}
-
-.sample-close-button {
-    flex-shrink: 0;
-
-    width: 38px;
-    height: 38px;
-
-    background: transparent;
-    border: 1px solid var(--borde);
-    border-radius: 8px;
-
-    color: var(--texto);
-    font-size: 25px;
-
-    cursor: pointer;
-    transition: var(--transicion);
-}
-
-.sample-close-button:hover {
-    background: #a83232;
-    border-color: #a83232;
-}
-
-.sample-video-container {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #000;
-}
-
-.sample-video-container iframe {
+.movie-modal-close {
     position: absolute;
-    inset: 0;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 35px;
+    height: 35px;
+    border: 1px solid var(--borde);
+    border-radius: 50%;
+    background: var(--fondo);
+    color: var(--texto);
+    font-size: 20px;
+    cursor: pointer;
+}
 
+.movie-modal-main {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 22px;
+}
+
+.movie-modal-poster {
     width: 100%;
-    height: 100%;
-
-    border: none;
-    display: block;
-}
-
-/* =========================================
-   SCROLLBAR
-========================================= */
-
-::-webkit-scrollbar {
-    width: 9px;
-    height: 6px;
-}
-
-::-webkit-scrollbar-track {
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 10px;
     background: var(--fondo);
 }
 
-::-webkit-scrollbar-thumb {
-    background: var(--borde);
-    border-radius: 10px;
+.movie-modal-title {
+    color: var(--texto);
+    font-size: 22px;
+    line-height: 1.3;
+    margin: 5px 35px 8px 0;
 }
 
-::-webkit-scrollbar-thumb:hover {
+.movie-modal-year {
+    color: var(--texto-secundario);
+    font-size: 13px;
+}
+
+.movie-modal-description {
+    color: var(--texto-secundario);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 18px;
+}
+
+.movie-modal-section {
+    margin-top: 20px;
+}
+
+.movie-modal-section h4 {
+    color: var(--texto);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.movie-modal-prices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.movie-modal-price {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 13px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background: var(--fondo-tarjeta);
+}
+
+.movie-modal-price strong {
+    color: var(--accent);
+    font-size: 18px;
+}
+
+.movie-modal-price span {
+    color: var(--texto-secundario);
+    font-size: 12px;
+}
+
+.movie-modal-price a {
+    display: block;
+    padding: 9px;
+    border-radius: 7px;
     background: var(--accent);
+    color: #10101c;
+    text-align: center;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.movie-modal-imdb {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--accent);
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.movie-modal-genres {
+    color: var(--texto-secundario);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.movie-modal-sample {
+    margin-top: 16px;
+}
+
+.movie-modal-sample a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 15px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #10101c;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.movie-modal-price-note {
+    margin-top: 10px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.5;
 }
 
 /* =========================================
-   TABLETS
+   FOOTER
 ========================================= */
 
-@media (max-width: 1100px) {
+.site-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 30px 15px;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 13px;
+}
 
+.site-footer p {
+    color: var(--text);
+    font-weight: 800;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
     .movies-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+        gap: 18px;
     }
 
+    .hero {
+        min-height: 470px;
+    }
+
+    .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
-/* =========================================
-   MÓVILES GRANDES
-========================================= */
-
-@media (max-width: 800px) {
-
-    .hero {
-        min-height: 300px;
+@media (max-width: 700px) {
+    .container {
+        width: min(calc(100% - 30px), var(--max-width));
     }
 
     .search-section {
-        align-items: stretch;
-        flex-direction: column;
+        display: block;
+    }
+
+    .search-section h2 {
+        font-size: 27px;
+    }
+
+    .search-section p {
+        margin-bottom: 20px;
     }
 
     .search-box {
         width: 100%;
-    }
-
-    .movies-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 15px;
     }
 
     .request-section {
@@ -804,75 +965,59 @@ a {
 
     .request-button {
         width: 100%;
-        text-align: center;
     }
-
 }
 
-/* =========================================
-   MÓVILES PEQUEÑOS
-========================================= */
-
-@media (max-width: 550px) {
+@media (max-width: 520px) {
+    .container {
+        width: calc(100% - 24px);
+    }
 
     .hero {
-        padding: 45px 0;
+        min-height: 440px;
     }
 
     .hero h1 {
-        font-size: 39px;
+        font-size: 43px;
+        letter-spacing: -2px;
     }
 
-    .genre-tabs {
-        display: flex;
-        width: 100%;
-        gap: 7px;
-
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        overflow-y: hidden;
-
-        padding: 0 0 7px;
-        margin-bottom: 28px;
-
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    .genre-tabs::-webkit-scrollbar {
-        display: none;
-    }
-
-    .genre-tab {
-        flex: 0 0 auto;
-        min-height: 38px;
-        padding: 8px 13px;
-        font-size: 12px;
-    }
-
-    .section-title {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .section-title h2 {
-        font-size: 22px;
-    }
-
-    .movie-info {
-        padding: 12px 12px 10px;
-    }
-
-    .movie-title {
+    .hero p {
         font-size: 15px;
     }
 
-    .movie-description {
-        font-size: 12px;
+    .hero-button {
+        width: 100%;
+    }
+
+    .movies-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .movie-info {
+        padding: 12px 10px 10px;
+    }
+
+    .movie-title {
+        font-size: 14px;
+    }
+
+    .movie-genre {
+        font-size: 11px;
+    }
+
+    .section-title h2 {
+        font-size: 24px;
+    }
+
+    .movie-count {
+        display: none;
     }
 
     .request-section {
         padding: 20px;
+        margin-block: 50px;
     }
 
     .request-content {
@@ -880,100 +1025,173 @@ a {
     }
 
     .request-icon {
-        font-size: 27px;
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
     }
 
-    /* Modal en teléfonos */
-
-    .sample-modal {
-        padding: 10px;
-    }
-
-    .sample-modal-content {
-        width: 100%;
-        border-radius: 10px;
-    }
-
-    .sample-modal-header {
-        min-height: 52px;
-        padding: 8px 12px;
-    }
-
-    .sample-modal-header h2 {
-        font-size: 14px;
-    }
-
-    .sample-close-button {
-        width: 34px;
-        height: 34px;
-    }
-
-}
-
-/* =========================================
-   TELÉFONOS MUY PEQUEÑOS
-========================================= */
-
-@media (max-width: 380px) {
-
-    .movies-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .movie-poster-wrapper {
-        aspect-ratio: 2 / 2.3;
-    }
-
-    .genre-tab {
-        font-size: 11px;
-        padding: 8px 11px;
-    }
-
-}
-
-/* =========================================
-   TELÉFONOS EN HORIZONTAL
-========================================= */
-
-@media (max-height: 500px) and (orientation: landscape) {
-
-    .sample-modal {
-        padding: 6px;
-    }
-
-    .sample-modal-content {
-        width: min(850px, 100%);
-    }
-
-    .sample-modal-header {
-        min-height: 40px;
-        padding: 5px 12px;
-    }
-
-    .sample-modal-header h2 {
-        font-size: 13px;
-    }
-
-    .sample-close-button {
-        width: 30px;
-        height: 30px;
+    .request-content h2 {
         font-size: 21px;
     }
 
-    .sample-video-container {
-        max-height: calc(100dvh - 65px);
-        aspect-ratio: 16 / 9;
+    .info-dropdown summary {
+        padding: 16px;
     }
 
+    .dropdown-content {
+        padding: 0 14px 16px;
+    }
+
+    .process-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .price-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .movie-modal {
+        padding: 10px;
+    }
+
+    .movie-modal-content {
+        padding: 17px;
+    }
+
+    .movie-modal-main {
+        grid-template-columns: 105px 1fr;
+        gap: 14px;
+    }
+
+    .movie-modal-title {
+        font-size: 17px;
+    }
+
+    .movie-modal-prices {
+        grid-template-columns: 1fr;
+    }
 }
+
+@media (max-width: 360px) {
+    .movies-grid {
+        gap: 8px;
+    }
+
+    .movie-info {
+        padding: 9px;
+    }
+
+    .movie-title {
+        font-size: 13px;
+    }
+
+    .rating-score {
+        font-size: 10px;
+    }
+}
+
 
 /* =========================================
-   ACCESIBILIDAD
+   TARJETA DE PELÍCULAS A PEDIDO
 ========================================= */
 
-button:focus-visible,
-a:focus-visible,
-input:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
+.request-movie-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 25px;
+    padding: 25px;
+    border: 1px solid rgba(2, 255, 161, 0.25);
+    border-radius: 16px;
+    background:
+        linear-gradient(
+            110deg,
+            rgba(2, 255, 161, 0.09),
+            rgba(27, 27, 50, 0.95) 65%
+        );
 }
+
+.request-movie-icon {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: var(--accent-oscuro);
+    font-size: 27px;
+}
+
+.request-movie-content {
+    flex: 1;
+}
+
+.request-movie-label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.request-movie-content h2 {
+    margin-bottom: 7px;
+    color: var(--text);
+    font-size: 21px;
+}
+
+.request-movie-content p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.request-movie-content small {
+    display: block;
+    margin-top: 7px;
+    color: var(--text-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.request-movie-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 45px;
+    padding: 0 19px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: var(--accent);
+    color: #080808;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    transition: 0.2s ease;
+}
+
+.request-movie-button:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .request-movie-card {
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .request-movie-content {
+        flex-basis: calc(100% - 75px);
+    }
+
+    .request-movie-button {
+        width: 100%;
+    }
+}
+
