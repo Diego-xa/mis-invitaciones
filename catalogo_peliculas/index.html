@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -26,6 +27,7 @@
         <!-- INFORMACIÓN DESPLEGABLE -->
         <section class="info-dropdowns">
 
+            <!-- CÓMO FUNCIONA -->
             <details class="info-dropdown">
                 <summary>
                     <span>📦 ¿Cómo funciona?</span>
@@ -68,7 +70,6 @@
                         y tu dirección de Gmail por WhatsApp.
                     </div>
 
-                    <!-- PREGUNTA SOBRE DURACIÓN -->
                     <div class="faq-item">
                         <h3>⏳ ¿Cuánto duran las películas a pedido?</h3>
                         <p>
@@ -138,41 +139,47 @@
                 </div>
             </details>
 
+            <!-- PELÍCULAS A PEDIDO -->
+            <details class="info-dropdown">
+                <summary>
+                    <span>🎬 ¿Quieres pedir una película?</span>
+                    <span class="dropdown-arrow">⌄</span>
+                </summary>
 
-<!-- TARJETA: PELÍCULAS A PEDIDO -->
-<section class="request-movie-card container">
-    <div class="request-movie-icon">
-        🎬
-    </div>
+                <div class="dropdown-content">
 
-    <div class="request-movie-content">
-        <span class="request-movie-label">PELÍCULAS A PEDIDO</span>
+                    <div class="request-movie-info">
 
-        <h2>¿No encuentras tu película?</h2>
+                        <h3>¿No encuentras tu película?</h3>
 
-        <p>
-            ¿Buscas una película que no aparece en nuestro catálogo?
-            ¡No hay problema! Puedes pedírmela y haré lo posible
-            por conseguirla para ti.
-        </p>
+                        <p>
+                            ¡No te preocupes! Si la película que buscas
+                            no aparece en nuestro catálogo, puedes solicitarla
+                            y haré lo posible por conseguirla.
+                        </p>
 
-        <small>
-            El precio es el mismo que el de las películas del catálogo,
-            según la calidad disponible.
-        </small>
-    </div>
+                        <p>
+                            Solo tienes que enviarme el nombre de la película
+                            por WhatsApp para revisar su disponibilidad.
+                        </p>
 
-    <a
-        href="https://wa.me/51996347326?text=Hola%2C%20quisiera%20solicitar%20una%20pel%C3%ADcula."
-        class="request-movie-button"
-        target="_blank"
-        rel="noopener noreferrer"
-    >
-        <span>💬</span>
-        Hacer mi pedido
-    </a>
-</section>
+                        <p class="request-movie-note">
+                            El precio es el mismo que el de las películas
+                            del catálogo, según la calidad disponible.
+                        </p>
 
+                        <a
+                            href="https://wa.me/51996347326?text=Hola%2C%20quisiera%20solicitar%20una%20pel%C3%ADcula."
+                            class="request-movie-button"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            💬 Solicitar una película
+                        </a>
+
+                    </div>
+
+                </div>
+            </details>
 
         </section>
 
@@ -228,33 +235,9 @@
 
         </section>
 
-        <!-- PEDIDO -->
-        <section class="request-section">
-            <div class="request-content">
-                <span class="request-icon" aria-hidden="true">🎬</span>
-
-                <div>
-                    <span class="section-label">¿NO LA ENCUENTRAS?</span>
-                    <h2>Puedes pedirla</h2>
-                    <p>
-                        Si no aparece en el catálogo, dime qué película buscas
-                        y puedo consultar su disponibilidad.
-                    </p>
-                </div>
-            </div>
-
-            <a
-                id="generalWhatsapp"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="request-button">
-                💬 Pedir una película
-            </a>
-        </section>
-
     </main>
 
+    <!-- PIE DE PÁGINA -->
     <footer class="site-footer">
         <p>🎬 Películas a pedido</p>
         <span>Gracias por tu preferencia.</span>

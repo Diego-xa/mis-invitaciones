@@ -1195,3 +1195,86 @@ body {
     }
 }
 
+
+
+/* =========================================
+   SOLICITAR UNA PELÍCULA
+========================================= */
+
+.request-movie-info h3 {
+    color: var(--accent);
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.request-movie-info p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+.request-movie-note {
+    padding: 12px;
+    border: 1px solid rgba(2, 255, 161, 0.2);
+    border-radius: 9px;
+    background: rgba(2, 255, 161, 0.04);
+}
+
+.request-movie-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 17px;
+    margin-top: 5px;
+    border-radius: 9px;
+    background: var(--accent);
+    color: #080808;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    transition: 0.2s ease;
+}
+
+.request-movie-button:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   BOTÓN VER MÁS PELÍCULAS
+========================================= */
+
+.load-more-button {
+    display: none;
+    width: fit-content;
+    min-width: 190px;
+    margin: 30px auto 15px;
+    padding: 13px 24px;
+
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+
+    background: var(--accent-oscuro);
+    color: var(--accent);
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.load-more-button:hover {
+    background: var(--accent);
+    color: #080808;
+    transform: translateY(-2px);
+}
+
+.load-more-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
