@@ -66,6 +66,30 @@ const CATEGORIAS_ADICIONALES = [
 const peliculas = [
 
     {
+        titulo: "Los juegos del hambre: Amanecer en la cosecha",
+        consultaOmdb: "The Hunger Games: Sunrise on the Reaping",
+        anio: "2026",
+        calificacion: 7.3,
+        enlaceCalificacion: "https://www.imdb.com/title/tt32558705/",
+        posterAutomatico: "",
+        calidades: ["1080p", "4K"],
+
+        categoria: "Ciencia ficción",
+        generos: ["Acción", "Aventura", "Drama", "Suspenso"],
+
+        etiquetas: [
+            "Los juegos del hambre",
+            "Haymitch Abernathy",
+            "Panem"
+        ],
+
+        imagen: "img/Los juegos del hambre: Amanecer en la cosecha.jpg",
+        muestra: "",
+
+        descripcion: "Veinticuatro años antes de la historia de Katniss Everdeen, un joven Haymitch Abernathy es seleccionado para participar en los 50.º Juegos del Hambre, conocidos como el Segundo Vasallaje de los Veinticinco. En una edición especialmente cruel, donde cada distrito debe enviar el doble de tributos, Haymitch tendrá que utilizar su inteligencia y astucia para sobrevivir. Mientras forma alianzas inesperadas y descubre la brutalidad del Capitolio, comenzará a desafiar un sistema diseñado para convertir la muerte en espectáculo."
+    },
+
+    {
         titulo: "El Corazón de la Bestia",
         consultaOmdb: "Heart of the Beast",
         anio: "2026",
